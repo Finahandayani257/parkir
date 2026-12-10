@@ -123,7 +123,7 @@ namespace parkir
             this.txtNoPolisi.Name = "txtNoPolisi";
             this.txtNoPolisi.Size = new System.Drawing.Size(200, 28);
             this.txtNoPolisi.TabIndex = 0;
-            this.txtNoPolisi.SelectedIndexChanged += new System.EventHandler(this.cboNoPolisi_SelectedIndexChanged);
+            this.txtNoPolisi.SelectedIndexChanged += new System.EventHandler(this.txtNoPolisi_SelectedIndexChanged);
             //
             // Label1
             //

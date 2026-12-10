@@ -141,7 +141,7 @@ namespace parkir
         }
 
         // Pilih No Polisi -> Nomor Member terisi otomatis dari tabel mobil
-        private void cboNoPolisi_SelectedIndexChanged(object sender, EventArgs e)
+        private void txtNoPolisi_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (txtNoPolisi.SelectedItem == null)
             {
