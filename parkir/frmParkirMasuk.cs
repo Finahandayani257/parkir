@@ -59,6 +59,25 @@ namespace parkir
             tslPesan.BackColor = Color.Transparent;
         }
 
+        // Jam berjalan: Tanggal Masuk mengikuti waktu sekarang selama input baru
+        private void timer2_Tick(object sender, EventArgs e)
+        {
+            dtpTglMasuk.Value = DateTime.Now;
+        }
+
+        private void MulaiJam()
+        {
+            dtpTglMasuk.Enabled = false;
+            dtpTglMasuk.Value = DateTime.Now;
+            timer2.Start();
+        }
+
+        private void BerhentiJam()
+        {
+            timer2.Stop();
+            dtpTglMasuk.Enabled = true;
+        }
+
         private void FillNoPolisi()
         {
             try
@@ -95,7 +114,7 @@ namespace parkir
             txtNoStruk.Text = BuatNoStruk();
             cboNoPolisi.SelectedIndex = -1;
             cboNoPolisi.Text = "";
-            dtpTglMasuk.Value = DateTime.Now;
+            MulaiJam();
             txtMemberID.Text = "";
             txtRateParkir.Text = "0";
             txtFeePerJam.Text = "0";
@@ -248,6 +267,8 @@ namespace parkir
                         txtRateParkir.Text = r["RateParkir"].ToString();
                         txtFeePerJam.Text = r["FeePerJam"].ToString();
 
+                        // Data lama: jam berhenti agar menampilkan waktu masuk yang tersimpan
+                        BerhentiJam();
                         dtpTglMasuk.Value = r["TglMasuk"] == DBNull.Value
                             ? DateTime.Now
                             : Convert.ToDateTime(r["TglMasuk"]);
