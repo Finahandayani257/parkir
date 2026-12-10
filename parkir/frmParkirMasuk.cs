@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Globalization;
 using System.Drawing;
 using System.Windows.Forms;
 using MySqlConnector;
@@ -59,48 +60,30 @@ namespace parkir
             tslPesan.BackColor = Color.Transparent;
         }
 
+        const string FormatTgl = "dd/MM/yyyy HH:mm:ss";
+
+        private string TglKeText(DateTime tgl)
+        {
+            return tgl.ToString(FormatTgl, CultureInfo.InvariantCulture);
+        }
+
         // Jam berjalan: Tanggal Masuk mengikuti waktu sekarang selama input baru
         private void timer2_Tick(object sender, EventArgs e)
         {
-            txtTglMasuk.Value = DateTime.Now;
+            txtTglMasuk.Text = TglKeText(DateTime.Now);
         }
 
         private void MulaiJam()
         {
-            txtTglMasuk.Enabled = false;
-            txtTglMasuk.Value = DateTime.Now;
+            txtTglMasuk.ReadOnly = true;
+            txtTglMasuk.Text = TglKeText(DateTime.Now);
             timer2.Start();
         }
 
         private void BerhentiJam()
         {
             timer2.Stop();
-            txtTglMasuk.Enabled = true;
-        }
-
-        private void FillNoPolisi()
-        {
-            try
-            {
-                using (var conn = new MySqlConnection(connString))
-                using (var cmd = new MySqlCommand("SELECT NoPolisi FROM mobil ORDER BY NoPolisi", conn))
-                {
-                    conn.Open();
-                    txtNoPolisi.Items.Clear();
-
-                    using (var reader = cmd.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            txtNoPolisi.Items.Add(reader["NoPolisi"].ToString());
-                        }
-                    }
-                }
-            }
-            catch (MySqlException ex)
-            {
-                ShowPesan("Kesalahan database: " + ex.Message, true);
-            }
+            txtTglMasuk.ReadOnly = false;
         }
 
         // Nomor struk otomatis: P + yyyyMMddHHmmss
@@ -112,14 +95,12 @@ namespace parkir
         private void ResetUI()
         {
             txtNoStruk.Text = BuatNoStruk();
-            txtNoPolisi.SelectedIndex = -1;
-            txtNoPolisi.Text = "";
+            txtNoPolisi.Clear();
             MulaiJam();
             txtMemberID.Text = "";
             txtRateParkir.Text = "0";
             txtFeePerJam.Text = "0";
 
-            FillNoPolisi();
             txtNoPolisi.Focus();
         }
 
@@ -140,10 +121,10 @@ namespace parkir
             ResetUI();
         }
 
-        // Pilih No Polisi -> Nomor Member terisi otomatis dari tabel mobil
-        private void txtNoPolisi_SelectedIndexChanged(object sender, EventArgs e)
+        // Selesai mengetik No Polisi -> Nomor Member terisi otomatis dari tabel mobil
+        private void txtNoPolisi_Leave(object sender, EventArgs e)
         {
-            if (txtNoPolisi.SelectedItem == null)
+            if (string.IsNullOrWhiteSpace(txtNoPolisi.Text))
             {
                 txtMemberID.Text = "";
                 return;
@@ -155,7 +136,7 @@ namespace parkir
                 using (var cmd = new MySqlCommand(
                     "SELECT `Member` FROM mobil WHERE NoPolisi = @NoPolisi", conn))
                 {
-                    cmd.Parameters.AddWithValue("@NoPolisi", txtNoPolisi.SelectedItem.ToString());
+                    cmd.Parameters.AddWithValue("@NoPolisi", txtNoPolisi.Text.Trim());
                     conn.Open();
 
                     object hasil = cmd.ExecuteScalar();
@@ -173,6 +154,13 @@ namespace parkir
             if (string.IsNullOrWhiteSpace(txtNoPolisi.Text))
             {
                 ShowPesan("No Polisi harus diisi!", true);
+                return;
+            }
+
+            if (!DateTime.TryParseExact(txtTglMasuk.Text, FormatTgl, CultureInfo.InvariantCulture,
+                    DateTimeStyles.None, out DateTime tglMasuk))
+            {
+                ShowPesan("Format Tanggal Masuk harus dd/MM/yyyy HH:mm:ss", true);
                 return;
             }
 
@@ -200,8 +188,8 @@ namespace parkir
                         decimal.TryParse(txtFeePerJam.Text, out decimal fee);
 
                         cmd.Parameters.AddWithValue("@NoStruk", txtNoStruk.Text);
-                        cmd.Parameters.AddWithValue("@NoPolisi", txtNoPolisi.Text);
-                        cmd.Parameters.AddWithValue("@TglMasuk", txtTglMasuk.Value);
+                        cmd.Parameters.AddWithValue("@NoPolisi", txtNoPolisi.Text.Trim());
+                        cmd.Parameters.AddWithValue("@TglMasuk", tglMasuk);
                         cmd.Parameters.AddWithValue("@MemberID",
                             string.IsNullOrEmpty(txtMemberID.Text) ? (object)DBNull.Value : txtMemberID.Text);
                         cmd.Parameters.AddWithValue("@RateParkir", rate);
@@ -269,9 +257,9 @@ namespace parkir
 
                         // Data lama: jam berhenti agar menampilkan waktu masuk yang tersimpan
                         BerhentiJam();
-                        txtTglMasuk.Value = r["TglMasuk"] == DBNull.Value
+                        txtTglMasuk.Text = TglKeText(r["TglMasuk"] == DBNull.Value
                             ? DateTime.Now
-                            : Convert.ToDateTime(r["TglMasuk"]);
+                            : Convert.ToDateTime(r["TglMasuk"]));
                     }
                 }
             }

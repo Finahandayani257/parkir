@@ -26,11 +26,11 @@ namespace parkir
             this.FlowLayoutPanel3 = new System.Windows.Forms.FlowLayoutPanel();
             this.btnReload = new System.Windows.Forms.Button();
             this.lblNoPolisi = new System.Windows.Forms.Label();
-            this.txtNoPolisi = new System.Windows.Forms.ComboBox();
+            this.txtNoPolisi = new System.Windows.Forms.TextBox();
             this.Label1 = new System.Windows.Forms.Label();
             this.txtNoStruk = new System.Windows.Forms.TextBox();
             this.Label2 = new System.Windows.Forms.Label();
-            this.txtTglMasuk = new System.Windows.Forms.DateTimePicker();
+            this.txtTglMasuk = new System.Windows.Forms.TextBox();
             this.Label3 = new System.Windows.Forms.Label();
             this.txtMemberID = new System.Windows.Forms.TextBox();
             this.Label4 = new System.Windows.Forms.Label();
@@ -118,12 +118,12 @@ namespace parkir
             // txtNoPolisi
             //
             this.txtNoPolisi.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.txtNoPolisi.FormattingEnabled = true;
+            this.txtNoPolisi.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtNoPolisi.Location = new System.Drawing.Point(590, 20);
             this.txtNoPolisi.Name = "txtNoPolisi";
-            this.txtNoPolisi.Size = new System.Drawing.Size(200, 28);
+            this.txtNoPolisi.Size = new System.Drawing.Size(200, 26);
             this.txtNoPolisi.TabIndex = 0;
-            this.txtNoPolisi.SelectedIndexChanged += new System.EventHandler(this.txtNoPolisi_SelectedIndexChanged);
+            this.txtNoPolisi.Leave += new System.EventHandler(this.txtNoPolisi_Leave);
             //
             // Label1
             //
@@ -153,8 +153,6 @@ namespace parkir
             //
             // txtTglMasuk
             //
-            this.txtTglMasuk.CustomFormat = "dd/MM/yyyy HH:mm:ss";
-            this.txtTglMasuk.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.txtTglMasuk.Location = new System.Drawing.Point(590, 97);
             this.txtTglMasuk.Name = "txtTglMasuk";
             this.txtTglMasuk.Size = new System.Drawing.Size(200, 20);
@@ -296,11 +294,11 @@ namespace parkir
         internal System.Windows.Forms.FlowLayoutPanel FlowLayoutPanel3;
         internal System.Windows.Forms.Button btnReload;
         internal System.Windows.Forms.Label lblNoPolisi;
-        internal System.Windows.Forms.ComboBox txtNoPolisi;
+        internal System.Windows.Forms.TextBox txtNoPolisi;
         internal System.Windows.Forms.Label Label1;
         internal System.Windows.Forms.TextBox txtNoStruk;
         internal System.Windows.Forms.Label Label2;
-        internal System.Windows.Forms.DateTimePicker txtTglMasuk;
+        internal System.Windows.Forms.TextBox txtTglMasuk;
         internal System.Windows.Forms.Label Label3;
         internal System.Windows.Forms.TextBox txtMemberID;
         internal System.Windows.Forms.Label Label4;
