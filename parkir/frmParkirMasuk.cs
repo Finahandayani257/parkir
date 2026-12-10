@@ -62,20 +62,20 @@ namespace parkir
         // Jam berjalan: Tanggal Masuk mengikuti waktu sekarang selama input baru
         private void timer2_Tick(object sender, EventArgs e)
         {
-            dtpTglMasuk.Value = DateTime.Now;
+            txtTglMasuk.Value = DateTime.Now;
         }
 
         private void MulaiJam()
         {
-            dtpTglMasuk.Enabled = false;
-            dtpTglMasuk.Value = DateTime.Now;
+            txtTglMasuk.Enabled = false;
+            txtTglMasuk.Value = DateTime.Now;
             timer2.Start();
         }
 
         private void BerhentiJam()
         {
             timer2.Stop();
-            dtpTglMasuk.Enabled = true;
+            txtTglMasuk.Enabled = true;
         }
 
         private void FillNoPolisi()
@@ -86,13 +86,13 @@ namespace parkir
                 using (var cmd = new MySqlCommand("SELECT NoPolisi FROM mobil ORDER BY NoPolisi", conn))
                 {
                     conn.Open();
-                    cboNoPolisi.Items.Clear();
+                    txtNoPolisi.Items.Clear();
 
                     using (var reader = cmd.ExecuteReader())
                     {
                         while (reader.Read())
                         {
-                            cboNoPolisi.Items.Add(reader["NoPolisi"].ToString());
+                            txtNoPolisi.Items.Add(reader["NoPolisi"].ToString());
                         }
                     }
                 }
@@ -112,15 +112,15 @@ namespace parkir
         private void ResetUI()
         {
             txtNoStruk.Text = BuatNoStruk();
-            cboNoPolisi.SelectedIndex = -1;
-            cboNoPolisi.Text = "";
+            txtNoPolisi.SelectedIndex = -1;
+            txtNoPolisi.Text = "";
             MulaiJam();
             txtMemberID.Text = "";
             txtRateParkir.Text = "0";
             txtFeePerJam.Text = "0";
 
             FillNoPolisi();
-            cboNoPolisi.Focus();
+            txtNoPolisi.Focus();
         }
 
         private void frmParkirMasuk_Load(object sender, EventArgs e)
@@ -143,7 +143,7 @@ namespace parkir
         // Pilih No Polisi -> Nomor Member terisi otomatis dari tabel mobil
         private void cboNoPolisi_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (cboNoPolisi.SelectedItem == null)
+            if (txtNoPolisi.SelectedItem == null)
             {
                 txtMemberID.Text = "";
                 return;
@@ -155,7 +155,7 @@ namespace parkir
                 using (var cmd = new MySqlCommand(
                     "SELECT `Member` FROM mobil WHERE NoPolisi = @NoPolisi", conn))
                 {
-                    cmd.Parameters.AddWithValue("@NoPolisi", cboNoPolisi.SelectedItem.ToString());
+                    cmd.Parameters.AddWithValue("@NoPolisi", txtNoPolisi.SelectedItem.ToString());
                     conn.Open();
 
                     object hasil = cmd.ExecuteScalar();
@@ -170,7 +170,7 @@ namespace parkir
 
         private void btnSimpan_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(cboNoPolisi.Text))
+            if (string.IsNullOrWhiteSpace(txtNoPolisi.Text))
             {
                 ShowPesan("No Polisi harus diisi!", true);
                 return;
@@ -200,8 +200,8 @@ namespace parkir
                         decimal.TryParse(txtFeePerJam.Text, out decimal fee);
 
                         cmd.Parameters.AddWithValue("@NoStruk", txtNoStruk.Text);
-                        cmd.Parameters.AddWithValue("@NoPolisi", cboNoPolisi.Text);
-                        cmd.Parameters.AddWithValue("@TglMasuk", dtpTglMasuk.Value);
+                        cmd.Parameters.AddWithValue("@NoPolisi", txtNoPolisi.Text);
+                        cmd.Parameters.AddWithValue("@TglMasuk", txtTglMasuk.Value);
                         cmd.Parameters.AddWithValue("@MemberID",
                             string.IsNullOrEmpty(txtMemberID.Text) ? (object)DBNull.Value : txtMemberID.Text);
                         cmd.Parameters.AddWithValue("@RateParkir", rate);
@@ -262,14 +262,14 @@ namespace parkir
                         if (!r.Read()) return;
 
                         txtNoStruk.Text = r["NoStruk"].ToString();
-                        cboNoPolisi.Text = r["NoPolisi"].ToString();
+                        txtNoPolisi.Text = r["NoPolisi"].ToString();
                         txtMemberID.Text = r["MemberID"].ToString();
                         txtRateParkir.Text = r["RateParkir"].ToString();
                         txtFeePerJam.Text = r["FeePerJam"].ToString();
 
                         // Data lama: jam berhenti agar menampilkan waktu masuk yang tersimpan
                         BerhentiJam();
-                        dtpTglMasuk.Value = r["TglMasuk"] == DBNull.Value
+                        txtTglMasuk.Value = r["TglMasuk"] == DBNull.Value
                             ? DateTime.Now
                             : Convert.ToDateTime(r["TglMasuk"]);
                     }

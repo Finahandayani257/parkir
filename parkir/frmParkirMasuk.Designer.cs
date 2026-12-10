@@ -26,11 +26,11 @@ namespace parkir
             this.FlowLayoutPanel3 = new System.Windows.Forms.FlowLayoutPanel();
             this.btnReload = new System.Windows.Forms.Button();
             this.lblNoPolisi = new System.Windows.Forms.Label();
-            this.cboNoPolisi = new System.Windows.Forms.ComboBox();
+            this.txtNoPolisi = new System.Windows.Forms.ComboBox();
             this.Label1 = new System.Windows.Forms.Label();
             this.txtNoStruk = new System.Windows.Forms.TextBox();
             this.Label2 = new System.Windows.Forms.Label();
-            this.dtpTglMasuk = new System.Windows.Forms.DateTimePicker();
+            this.txtTglMasuk = new System.Windows.Forms.DateTimePicker();
             this.Label3 = new System.Windows.Forms.Label();
             this.txtMemberID = new System.Windows.Forms.TextBox();
             this.Label4 = new System.Windows.Forms.Label();
@@ -115,15 +115,15 @@ namespace parkir
             this.lblNoPolisi.TabIndex = 17;
             this.lblNoPolisi.Text = "No Polisi";
             //
-            // cboNoPolisi
+            // txtNoPolisi
             //
-            this.cboNoPolisi.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.cboNoPolisi.FormattingEnabled = true;
-            this.cboNoPolisi.Location = new System.Drawing.Point(590, 20);
-            this.cboNoPolisi.Name = "cboNoPolisi";
-            this.cboNoPolisi.Size = new System.Drawing.Size(200, 28);
-            this.cboNoPolisi.TabIndex = 0;
-            this.cboNoPolisi.SelectedIndexChanged += new System.EventHandler(this.cboNoPolisi_SelectedIndexChanged);
+            this.txtNoPolisi.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            this.txtNoPolisi.FormattingEnabled = true;
+            this.txtNoPolisi.Location = new System.Drawing.Point(590, 20);
+            this.txtNoPolisi.Name = "txtNoPolisi";
+            this.txtNoPolisi.Size = new System.Drawing.Size(200, 28);
+            this.txtNoPolisi.TabIndex = 0;
+            this.txtNoPolisi.SelectedIndexChanged += new System.EventHandler(this.cboNoPolisi_SelectedIndexChanged);
             //
             // Label1
             //
@@ -151,14 +151,14 @@ namespace parkir
             this.Label2.TabIndex = 15;
             this.Label2.Text = "Tanggal Masuk";
             //
-            // dtpTglMasuk
+            // txtTglMasuk
             //
-            this.dtpTglMasuk.CustomFormat = "dd/MM/yyyy HH:mm:ss";
-            this.dtpTglMasuk.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpTglMasuk.Location = new System.Drawing.Point(590, 97);
-            this.dtpTglMasuk.Name = "dtpTglMasuk";
-            this.dtpTglMasuk.Size = new System.Drawing.Size(200, 20);
-            this.dtpTglMasuk.TabIndex = 2;
+            this.txtTglMasuk.CustomFormat = "dd/MM/yyyy HH:mm:ss";
+            this.txtTglMasuk.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.txtTglMasuk.Location = new System.Drawing.Point(590, 97);
+            this.txtTglMasuk.Name = "txtTglMasuk";
+            this.txtTglMasuk.Size = new System.Drawing.Size(200, 20);
+            this.txtTglMasuk.TabIndex = 2;
             //
             // Label3
             //
@@ -260,11 +260,11 @@ namespace parkir
             this.Controls.Add(this.dgv);
             this.Controls.Add(this.FlowLayoutPanel3);
             this.Controls.Add(this.lblNoPolisi);
-            this.Controls.Add(this.cboNoPolisi);
+            this.Controls.Add(this.txtNoPolisi);
             this.Controls.Add(this.Label1);
             this.Controls.Add(this.txtNoStruk);
             this.Controls.Add(this.Label2);
-            this.Controls.Add(this.dtpTglMasuk);
+            this.Controls.Add(this.txtTglMasuk);
             this.Controls.Add(this.Label3);
             this.Controls.Add(this.txtMemberID);
             this.Controls.Add(this.Label4);
@@ -296,11 +296,11 @@ namespace parkir
         internal System.Windows.Forms.FlowLayoutPanel FlowLayoutPanel3;
         internal System.Windows.Forms.Button btnReload;
         internal System.Windows.Forms.Label lblNoPolisi;
-        internal System.Windows.Forms.ComboBox cboNoPolisi;
+        internal System.Windows.Forms.ComboBox txtNoPolisi;
         internal System.Windows.Forms.Label Label1;
         internal System.Windows.Forms.TextBox txtNoStruk;
         internal System.Windows.Forms.Label Label2;
-        internal System.Windows.Forms.DateTimePicker dtpTglMasuk;
+        internal System.Windows.Forms.DateTimePicker txtTglMasuk;
         internal System.Windows.Forms.Label Label3;
         internal System.Windows.Forms.TextBox txtMemberID;
         internal System.Windows.Forms.Label Label4;
