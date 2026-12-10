@@ -157,10 +157,19 @@ namespace parkir
                 return;
             }
 
+            // Klik Simpan -> timer2 berhenti, waktu saat itu menjadi Tanggal Masuk
+            bool jamBerjalan = timer2.Enabled;
+            if (jamBerjalan)
+            {
+                timer2.Stop();
+                txtTglMasuk.Text = TglKeText(DateTime.Now);
+            }
+
             if (!DateTime.TryParseExact(txtTglMasuk.Text, FormatTgl, CultureInfo.InvariantCulture,
                     DateTimeStyles.None, out DateTime tglMasuk))
             {
                 ShowPesan("Format Tanggal Masuk harus dd/MM/yyyy HH:mm:ss", true);
+                if (jamBerjalan) timer2.Start();
                 return;
             }
 
@@ -206,6 +215,7 @@ namespace parkir
             }
             catch (Exception ex)
             {
+                if (jamBerjalan) timer2.Start();    // gagal simpan -> jam lanjut
                 ShowPesan("Terjadi kesalahan: " + ex.Message, true);
             }
         }
