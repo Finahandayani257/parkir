@@ -1,11 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace parkir
@@ -17,25 +10,30 @@ namespace parkir
             InitializeComponent();
         }
 
+        private void BukaForm(Form form)
+        {
+            form.MdiParent = this;
+            form.Show();
+        }
+
         private void memberToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmMember a = new frmMember();
-
-            a.MdiParent = this;
-            a.Show();
+            BukaForm(new frmMember());
         }
 
         private void mobilToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Mobil a = new Mobil();
+            BukaForm(new Mobil());
+        }
 
-            a.MdiParent = this;
-            a.Show();
+        private void masukToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            BukaForm(new frmParkirMasuk());
         }
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            Close();
         }
     }
 }

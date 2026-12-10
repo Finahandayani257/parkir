@@ -2,15 +2,8 @@
 {
     partial class Mobil
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,245 +15,284 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.btnRefresh = new System.Windows.Forms.Button();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.btnHapus = new System.Windows.Forms.Button();
-            this.btnSimpan = new System.Windows.Forms.Button();
-            this.btnReset = new System.Windows.Forms.Button();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.txtNoKTP = new System.Windows.Forms.TextBox();
-            this.txtCatatan = new System.Windows.Forms.TextBox();
-            this.txtNoPolisi = new System.Windows.Forms.TextBox();
-            this.txtMobilID = new System.Windows.Forms.TextBox();
-            this.listBox1 = new System.Windows.Forms.ListBox();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.statusStrip1 = new System.Windows.Forms.StatusStrip();
-            this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
-            this.panel2.SuspendLayout();
-            this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.statusStrip1 = new System.Windows.Forms.StatusStrip();
+            this.tslPesan = new System.Windows.Forms.ToolStripStatusLabel();
+            this.FlowLayoutPanel2 = new System.Windows.Forms.FlowLayoutPanel();
+            this.Label8 = new System.Windows.Forms.Label();
+            this.dgv = new System.Windows.Forms.DataGridView();
+            this.FlowLayoutPanel3 = new System.Windows.Forms.FlowLayoutPanel();
+            this.btnReload = new System.Windows.Forms.Button();
+            this.FlowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.btnSimpan = new System.Windows.Forms.Button();
+            this.btnHapus = new System.Windows.Forms.Button();
+            this.btnReset = new System.Windows.Forms.Button();
+            this.Label1 = new System.Windows.Forms.Label();
+            this.txtMobilID = new System.Windows.Forms.TextBox();
+            this.Label2 = new System.Windows.Forms.Label();
+            this.txtNoPolisi = new System.Windows.Forms.TextBox();
+            this.Label3 = new System.Windows.Forms.Label();
+            this.txtCatatan = new System.Windows.Forms.TextBox();
+            this.Label4 = new System.Windows.Forms.Label();
+            this.txtNoKTP = new System.Windows.Forms.TextBox();
+            this.Label5 = new System.Windows.Forms.Label();
+            this.lstMember = new System.Windows.Forms.ListBox();
+            this.Label6 = new System.Windows.Forms.Label();
+            this.txtNamaMember = new System.Windows.Forms.TextBox();
             this.statusStrip1.SuspendLayout();
+            this.FlowLayoutPanel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgv)).BeginInit();
+            this.FlowLayoutPanel3.SuspendLayout();
+            this.FlowLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // panel2
-            // 
-            this.panel2.Controls.Add(this.btnRefresh);
-            this.panel2.Location = new System.Drawing.Point(12, 306);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(361, 50);
-            this.panel2.TabIndex = 52;
-            // 
-            // btnRefresh
-            // 
-            this.btnRefresh.Location = new System.Drawing.Point(3, 14);
-            this.btnRefresh.Name = "btnRefresh";
-            this.btnRefresh.Size = new System.Drawing.Size(75, 23);
-            this.btnRefresh.TabIndex = 26;
-            this.btnRefresh.Text = "Refresh";
-            this.btnRefresh.UseVisualStyleBackColor = true;
-            // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.btnHapus);
-            this.panel1.Controls.Add(this.btnSimpan);
-            this.panel1.Controls.Add(this.btnReset);
-            this.panel1.Location = new System.Drawing.Point(591, 306);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(305, 50);
-            this.panel1.TabIndex = 51;
-            // 
-            // btnHapus
-            // 
-            this.btnHapus.Location = new System.Drawing.Point(119, 14);
-            this.btnHapus.Name = "btnHapus";
-            this.btnHapus.Size = new System.Drawing.Size(75, 23);
-            this.btnHapus.TabIndex = 28;
-            this.btnHapus.Text = "Hapus";
-            this.btnHapus.UseVisualStyleBackColor = true;
-            // 
+            //
+            // timer1
+            //
+            this.timer1.Interval = 3000;
+            this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
+            //
+            // statusStrip1
+            //
+            this.statusStrip1.ImageScalingSize = new System.Drawing.Size(24, 24);
+            this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tslPesan});
+            this.statusStrip1.Location = new System.Drawing.Point(0, 328);
+            this.statusStrip1.Name = "statusStrip1";
+            this.statusStrip1.Size = new System.Drawing.Size(817, 22);
+            this.statusStrip1.TabIndex = 20;
+            this.statusStrip1.Text = "statusStrip1";
+            //
+            // tslPesan
+            //
+            this.tslPesan.Name = "tslPesan";
+            this.tslPesan.Size = new System.Drawing.Size(118, 17);
+            this.tslPesan.Text = "toolStripStatusLabel1";
+            //
+            // FlowLayoutPanel2
+            //
+            this.FlowLayoutPanel2.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.FlowLayoutPanel2.Controls.Add(this.Label8);
+            this.FlowLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.FlowLayoutPanel2.Location = new System.Drawing.Point(0, 0);
+            this.FlowLayoutPanel2.Name = "FlowLayoutPanel2";
+            this.FlowLayoutPanel2.Size = new System.Drawing.Size(817, 40);
+            this.FlowLayoutPanel2.TabIndex = 19;
+            //
+            // Label8
+            //
+            this.Label8.AutoSize = true;
+            this.Label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F);
+            this.Label8.Location = new System.Drawing.Point(3, 0);
+            this.Label8.Name = "Label8";
+            this.Label8.Size = new System.Drawing.Size(85, 33);
+            this.Label8.TabIndex = 0;
+            this.Label8.Text = "Mobil";
+            //
+            // dgv
+            //
+            this.dgv.AllowUserToAddRows = false;
+            this.dgv.AllowUserToDeleteRows = false;
+            this.dgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgv.Location = new System.Drawing.Point(30, 56);
+            this.dgv.Name = "dgv";
+            this.dgv.ReadOnly = true;
+            this.dgv.RowHeadersWidth = 62;
+            this.dgv.Size = new System.Drawing.Size(424, 213);
+            this.dgv.TabIndex = 18;
+            this.dgv.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellDoubleClick);
+            //
+            // FlowLayoutPanel3
+            //
+            this.FlowLayoutPanel3.Controls.Add(this.btnReload);
+            this.FlowLayoutPanel3.Location = new System.Drawing.Point(30, 275);
+            this.FlowLayoutPanel3.Name = "FlowLayoutPanel3";
+            this.FlowLayoutPanel3.Size = new System.Drawing.Size(424, 34);
+            this.FlowLayoutPanel3.TabIndex = 17;
+            //
+            // btnReload
+            //
+            this.btnReload.Location = new System.Drawing.Point(3, 3);
+            this.btnReload.Name = "btnReload";
+            this.btnReload.Size = new System.Drawing.Size(98, 25);
+            this.btnReload.TabIndex = 0;
+            this.btnReload.Text = "Reload";
+            this.btnReload.UseVisualStyleBackColor = true;
+            this.btnReload.Click += new System.EventHandler(this.btnReload_Click);
+            //
+            // FlowLayoutPanel1
+            //
+            this.FlowLayoutPanel1.Controls.Add(this.btnSimpan);
+            this.FlowLayoutPanel1.Controls.Add(this.btnHapus);
+            this.FlowLayoutPanel1.Controls.Add(this.btnReset);
+            this.FlowLayoutPanel1.Location = new System.Drawing.Point(481, 275);
+            this.FlowLayoutPanel1.Name = "FlowLayoutPanel1";
+            this.FlowLayoutPanel1.Size = new System.Drawing.Size(317, 34);
+            this.FlowLayoutPanel1.TabIndex = 16;
+            //
             // btnSimpan
-            // 
-            this.btnSimpan.Location = new System.Drawing.Point(16, 14);
+            //
+            this.btnSimpan.Location = new System.Drawing.Point(3, 3);
             this.btnSimpan.Name = "btnSimpan";
-            this.btnSimpan.Size = new System.Drawing.Size(75, 23);
-            this.btnSimpan.TabIndex = 27;
+            this.btnSimpan.Size = new System.Drawing.Size(98, 25);
+            this.btnSimpan.TabIndex = 0;
             this.btnSimpan.Text = "Simpan";
             this.btnSimpan.UseVisualStyleBackColor = true;
-            // 
+            this.btnSimpan.Click += new System.EventHandler(this.btnSimpan_Click);
+            //
+            // btnHapus
+            //
+            this.btnHapus.Location = new System.Drawing.Point(107, 3);
+            this.btnHapus.Name = "btnHapus";
+            this.btnHapus.Size = new System.Drawing.Size(98, 25);
+            this.btnHapus.TabIndex = 1;
+            this.btnHapus.Text = "Hapus";
+            this.btnHapus.UseVisualStyleBackColor = true;
+            this.btnHapus.Click += new System.EventHandler(this.btnHapus_Click);
+            //
             // btnReset
-            // 
-            this.btnReset.Location = new System.Drawing.Point(218, 14);
+            //
+            this.btnReset.Location = new System.Drawing.Point(211, 3);
             this.btnReset.Name = "btnReset";
-            this.btnReset.Size = new System.Drawing.Size(75, 23);
-            this.btnReset.TabIndex = 29;
+            this.btnReset.Size = new System.Drawing.Size(98, 25);
+            this.btnReset.TabIndex = 2;
             this.btnReset.Text = "Reset";
             this.btnReset.UseVisualStyleBackColor = true;
-            // 
-            // label8
-            // 
-            this.label8.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            this.label8.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(0, 0);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(981, 39);
-            this.label8.TabIndex = 50;
-            this.label8.Text = "Mobil";
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(584, 202);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(57, 16);
-            this.label7.TabIndex = 48;
-            this.label7.Text = "Member";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(584, 149);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(53, 16);
-            this.label3.TabIndex = 45;
-            this.label3.Text = "Catatan";
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(584, 177);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(77, 16);
-            this.label4.TabIndex = 44;
-            this.label4.Text = "Nomor KTP";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(584, 93);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(84, 16);
-            this.label2.TabIndex = 43;
-            this.label2.Text = "Nomor Mobil";
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(584, 121);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(60, 16);
-            this.label1.TabIndex = 42;
-            this.label1.Text = "No polisi";
-            // 
-            // txtNoKTP
-            // 
-            this.txtNoKTP.Location = new System.Drawing.Point(726, 174);
-            this.txtNoKTP.Name = "txtNoKTP";
-            this.txtNoKTP.Size = new System.Drawing.Size(224, 22);
-            this.txtNoKTP.TabIndex = 40;
-            // 
-            // txtCatatan
-            // 
-            this.txtCatatan.Location = new System.Drawing.Point(726, 146);
-            this.txtCatatan.Name = "txtCatatan";
-            this.txtCatatan.Size = new System.Drawing.Size(224, 22);
-            this.txtCatatan.TabIndex = 39;
-            // 
-            // txtNoPolisi
-            // 
-            this.txtNoPolisi.Location = new System.Drawing.Point(726, 118);
-            this.txtNoPolisi.Name = "txtNoPolisi";
-            this.txtNoPolisi.Size = new System.Drawing.Size(224, 22);
-            this.txtNoPolisi.TabIndex = 38;
-            // 
+            this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
+            //
+            // Label1
+            //
+            this.Label1.AutoSize = true;
+            this.Label1.Location = new System.Drawing.Point(482, 56);
+            this.Label1.Name = "Label1";
+            this.Label1.Size = new System.Drawing.Size(66, 13);
+            this.Label1.TabIndex = 15;
+            this.Label1.Text = "Nomor Mobil";
+            //
             // txtMobilID
-            // 
-            this.txtMobilID.Location = new System.Drawing.Point(726, 90);
+            //
+            this.txtMobilID.Location = new System.Drawing.Point(599, 56);
             this.txtMobilID.Name = "txtMobilID";
-            this.txtMobilID.Size = new System.Drawing.Size(224, 22);
-            this.txtMobilID.TabIndex = 37;
-            // 
-            // listBox1
-            // 
-            this.listBox1.FormattingEnabled = true;
-            this.listBox1.ItemHeight = 16;
-            this.listBox1.Items.AddRange(new object[] {
-            "1",
-            "2",
-            "3"});
-            this.listBox1.Location = new System.Drawing.Point(726, 202);
-            this.listBox1.Name = "listBox1";
-            this.listBox1.Size = new System.Drawing.Size(224, 52);
-            this.listBox1.TabIndex = 36;
-            // 
-            // dataGridView1
-            // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(12, 60);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(537, 223);
-            this.dataGridView1.TabIndex = 35;
-            // 
-            // statusStrip1
-            // 
-            this.statusStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripStatusLabel1});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 424);
-            this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(981, 26);
-            this.statusStrip1.TabIndex = 34;
-            this.statusStrip1.Text = "statusStrip1";
-            // 
-            // toolStripStatusLabel1
-            // 
-            this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
-            this.toolStripStatusLabel1.Size = new System.Drawing.Size(151, 20);
-            this.toolStripStatusLabel1.Text = "toolStripStatusLabel1";
-            // 
+            this.txtMobilID.Size = new System.Drawing.Size(190, 20);
+            this.txtMobilID.TabIndex = 0;
+            //
+            // Label2
+            //
+            this.Label2.AutoSize = true;
+            this.Label2.Location = new System.Drawing.Point(482, 82);
+            this.Label2.Name = "Label2";
+            this.Label2.Size = new System.Drawing.Size(51, 13);
+            this.Label2.TabIndex = 14;
+            this.Label2.Text = "No. Polisi";
+            //
+            // txtNoPolisi
+            //
+            this.txtNoPolisi.Location = new System.Drawing.Point(599, 82);
+            this.txtNoPolisi.Name = "txtNoPolisi";
+            this.txtNoPolisi.Size = new System.Drawing.Size(190, 20);
+            this.txtNoPolisi.TabIndex = 1;
+            //
+            // Label3
+            //
+            this.Label3.AutoSize = true;
+            this.Label3.Location = new System.Drawing.Point(482, 108);
+            this.Label3.Name = "Label3";
+            this.Label3.Size = new System.Drawing.Size(44, 13);
+            this.Label3.TabIndex = 13;
+            this.Label3.Text = "Catatan";
+            //
+            // txtCatatan
+            //
+            this.txtCatatan.Location = new System.Drawing.Point(599, 108);
+            this.txtCatatan.Name = "txtCatatan";
+            this.txtCatatan.Size = new System.Drawing.Size(190, 20);
+            this.txtCatatan.TabIndex = 2;
+            //
+            // Label4
+            //
+            this.Label4.AutoSize = true;
+            this.Label4.Location = new System.Drawing.Point(482, 134);
+            this.Label4.Name = "Label4";
+            this.Label4.Size = new System.Drawing.Size(62, 13);
+            this.Label4.TabIndex = 12;
+            this.Label4.Text = "Nomor KTP";
+            //
+            // txtNoKTP
+            //
+            this.txtNoKTP.Location = new System.Drawing.Point(599, 134);
+            this.txtNoKTP.Name = "txtNoKTP";
+            this.txtNoKTP.Size = new System.Drawing.Size(190, 20);
+            this.txtNoKTP.TabIndex = 3;
+            //
+            // Label5
+            //
+            this.Label5.AutoSize = true;
+            this.Label5.Location = new System.Drawing.Point(482, 160);
+            this.Label5.Name = "Label5";
+            this.Label5.Size = new System.Drawing.Size(45, 13);
+            this.Label5.TabIndex = 11;
+            this.Label5.Text = "Member";
+            //
+            // lstMember
+            //
+            this.lstMember.FormattingEnabled = true;
+            this.lstMember.Location = new System.Drawing.Point(599, 160);
+            this.lstMember.Name = "lstMember";
+            this.lstMember.Size = new System.Drawing.Size(190, 82);
+            this.lstMember.TabIndex = 4;
+            this.lstMember.SelectedIndexChanged += new System.EventHandler(this.lstMember_SelectedIndexChanged);
+            //
+            // Label6
+            //
+            this.Label6.AutoSize = true;
+            this.Label6.Location = new System.Drawing.Point(482, 248);
+            this.Label6.Name = "Label6";
+            this.Label6.Size = new System.Drawing.Size(76, 13);
+            this.Label6.TabIndex = 10;
+            this.Label6.Text = "Nama Member";
+            //
+            // txtNamaMember
+            //
+            this.txtNamaMember.Enabled = false;
+            this.txtNamaMember.Location = new System.Drawing.Point(599, 248);
+            this.txtNamaMember.Name = "txtNamaMember";
+            this.txtNamaMember.Size = new System.Drawing.Size(190, 20);
+            this.txtNamaMember.TabIndex = 5;
+            //
             // Mobil
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            //
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(981, 450);
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel1);
-            this.Controls.Add(this.label8);
-            this.Controls.Add(this.label7);
-            this.Controls.Add(this.label3);
-            this.Controls.Add(this.label4);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.txtNoKTP);
-            this.Controls.Add(this.txtCatatan);
-            this.Controls.Add(this.txtNoPolisi);
-            this.Controls.Add(this.txtMobilID);
-            this.Controls.Add(this.listBox1);
-            this.Controls.Add(this.dataGridView1);
+            this.ClientSize = new System.Drawing.Size(817, 350);
             this.Controls.Add(this.statusStrip1);
+            this.Controls.Add(this.FlowLayoutPanel2);
+            this.Controls.Add(this.dgv);
+            this.Controls.Add(this.FlowLayoutPanel3);
+            this.Controls.Add(this.FlowLayoutPanel1);
+            this.Controls.Add(this.Label1);
+            this.Controls.Add(this.txtMobilID);
+            this.Controls.Add(this.Label2);
+            this.Controls.Add(this.txtNoPolisi);
+            this.Controls.Add(this.Label3);
+            this.Controls.Add(this.txtCatatan);
+            this.Controls.Add(this.Label4);
+            this.Controls.Add(this.txtNoKTP);
+            this.Controls.Add(this.Label5);
+            this.Controls.Add(this.lstMember);
+            this.Controls.Add(this.Label6);
+            this.Controls.Add(this.txtNamaMember);
             this.Name = "Mobil";
             this.Text = "Mobil";
-            this.panel2.ResumeLayout(false);
-            this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.Load += new System.EventHandler(this.Mobil_Load);
             this.statusStrip1.ResumeLayout(false);
             this.statusStrip1.PerformLayout();
+            this.FlowLayoutPanel2.ResumeLayout(false);
+            this.FlowLayoutPanel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgv)).EndInit();
+            this.FlowLayoutPanel3.ResumeLayout(false);
+            this.FlowLayoutPanel1.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -268,26 +300,29 @@
 
         #endregion
 
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Button btnRefresh;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Button btnHapus;
-        private System.Windows.Forms.Button btnSimpan;
-        private System.Windows.Forms.Button btnReset;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox txtNoKTP;
-        private System.Windows.Forms.TextBox txtCatatan;
-        private System.Windows.Forms.TextBox txtNoPolisi;
-        private System.Windows.Forms.TextBox txtMobilID;
-        private System.Windows.Forms.ListBox listBox1;
-        private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.StatusStrip statusStrip1;
-        private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel1;
         private System.Windows.Forms.Timer timer1;
+        private System.Windows.Forms.StatusStrip statusStrip1;
+        private System.Windows.Forms.ToolStripStatusLabel tslPesan;
+        internal System.Windows.Forms.FlowLayoutPanel FlowLayoutPanel2;
+        internal System.Windows.Forms.Label Label8;
+        internal System.Windows.Forms.DataGridView dgv;
+        internal System.Windows.Forms.FlowLayoutPanel FlowLayoutPanel3;
+        internal System.Windows.Forms.Button btnReload;
+        internal System.Windows.Forms.FlowLayoutPanel FlowLayoutPanel1;
+        internal System.Windows.Forms.Button btnSimpan;
+        internal System.Windows.Forms.Button btnHapus;
+        internal System.Windows.Forms.Button btnReset;
+        internal System.Windows.Forms.Label Label1;
+        internal System.Windows.Forms.TextBox txtMobilID;
+        internal System.Windows.Forms.Label Label2;
+        internal System.Windows.Forms.TextBox txtNoPolisi;
+        internal System.Windows.Forms.Label Label3;
+        internal System.Windows.Forms.TextBox txtCatatan;
+        internal System.Windows.Forms.Label Label4;
+        internal System.Windows.Forms.TextBox txtNoKTP;
+        internal System.Windows.Forms.Label Label5;
+        internal System.Windows.Forms.ListBox lstMember;
+        internal System.Windows.Forms.Label Label6;
+        internal System.Windows.Forms.TextBox txtNamaMember;
     }
 }

@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace parkir
@@ -14,8 +11,8 @@ namespace parkir
         [STAThread]
         static void Main()
         {
-            GlobalVar.connString = "server='localhost';user id='root';password=;database='parkir'; " + 
-                "uid='root';pwd=; AllowZeroDateTime=true; ConvertZeroDateTime=true";
+            GlobalVar.connString = "server='localhost'; database='parkir'; uid='root'; " +
+                "AllowZeroDateTime=true; ConvertZeroDateTime=true";
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
@@ -25,8 +22,7 @@ namespace parkir
         public static class GlobalVar
         {
             public static string connString = "";
-            public static string psnBG_SimpanOK = "Data berhasil disimpan";
-
+            public static string psnBG_SimpanOK = "Data berhasil disimpan!";
         }
     }
 }
