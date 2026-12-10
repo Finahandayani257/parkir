@@ -67,22 +67,30 @@ namespace parkir
             return tgl.ToString(FormatTgl, CultureInfo.InvariantCulture);
         }
 
-        // Jam berjalan: Tanggal Masuk mengikuti waktu sekarang selama input baru
+        // Jam berjalan: tampil di tombol Simpan, Tanggal Masuk ikut waktu sekarang
+        private void TampilJam()
+        {
+            DateTime sekarang = DateTime.Now;
+            txtTglMasuk.Text = TglKeText(sekarang);
+            btnSimpan.Text = "Simpan  " + sekarang.ToString("HH:mm:ss", CultureInfo.InvariantCulture);
+        }
+
         private void timer2_Tick(object sender, EventArgs e)
         {
-            txtTglMasuk.Text = TglKeText(DateTime.Now);
+            TampilJam();
         }
 
         private void MulaiJam()
         {
             txtTglMasuk.ReadOnly = true;
-            txtTglMasuk.Text = TglKeText(DateTime.Now);
+            TampilJam();
             timer2.Start();
         }
 
         private void BerhentiJam()
         {
             timer2.Stop();
+            btnSimpan.Text = "Simpan";
             txtTglMasuk.ReadOnly = false;
         }
 
@@ -163,6 +171,7 @@ namespace parkir
             {
                 timer2.Stop();
                 txtTglMasuk.Text = TglKeText(DateTime.Now);
+                btnSimpan.Text = "Simpan";
             }
 
             if (!DateTime.TryParseExact(txtTglMasuk.Text, FormatTgl, CultureInfo.InvariantCulture,
