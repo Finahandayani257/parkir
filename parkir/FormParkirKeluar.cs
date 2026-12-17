@@ -90,6 +90,24 @@ namespace parkir
             timer1.Stop();
         }
 
+        private void cekTotalHari()
+        {
+            int hari = (DateTime.Parse(txtTglKeluar.Text) -
+                DateTime.Parse(txtTglMasuk.Text)).Days;
+
+            if (hari > 0)
+            {
+                txtLamaInap.Text = hari.ToString();
+                txtBiayaInap.Text = GlobalVar.biayaMenginap.ToString();
+                txtTotal.Text = (hari * GlobalVar.biayaMenginap).ToString();
+            }
+        }
+
+        private void btnReload_Click(object sender, EventArgs e)
+        {
+            ResetUI();
+        }
+
         private void LoadData()
         {
             try
@@ -156,11 +174,6 @@ namespace parkir
         {
             decimal.TryParse(txtCash.Text, out decimal cash);
             txtKembalian.Text = (cash - _total).ToString("0");
-        }
-
-        private void btnReload_Click(object sender, EventArgs e)
-        {
-            LoadData();
         }
 
         private void btnReset_Click(object sender, EventArgs e)
