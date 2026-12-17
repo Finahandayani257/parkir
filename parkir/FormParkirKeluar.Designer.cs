@@ -1,6 +1,6 @@
-namespace parkir
+﻿namespace parkir
 {
-    partial class frmParkirKeluar
+    partial class FormParkirKeluar
     {
         private System.ComponentModel.IContainer components = null;
 
@@ -18,15 +18,15 @@ namespace parkir
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.timer2 = new System.Windows.Forms.Timer(this.components);
+            this.Timer1 = new System.Windows.Forms.Timer(this.components);
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.tslPesan = new System.Windows.Forms.ToolStripStatusLabel();
             this.dgv = new System.Windows.Forms.DataGridView();
             this.FlowLayoutPanel3 = new System.Windows.Forms.FlowLayoutPanel();
             this.btnReload = new System.Windows.Forms.Button();
             this.lblNoStruk = new System.Windows.Forms.Label();
-            this.txtNoStruk = new System.Windows.Forms.TextBox();
+            this.txtStrukID = new System.Windows.Forms.TextBox();
             this.btnLoadStruk = new System.Windows.Forms.Button();
             this.lblNoPolisi = new System.Windows.Forms.Label();
             this.txtNoPolisi = new System.Windows.Forms.TextBox();
@@ -65,15 +65,16 @@ namespace parkir
             this.FlowLayoutPanel3.SuspendLayout();
             this.SuspendLayout();
             //
-            // timer1 (pesan status bar)
+            // timer2 (pesan status bar)
             //
-            this.timer1.Interval = 3000;
-            this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
-            //
-            // timer2 (jam berjalan Tanggal Keluar)
-            //
-            this.timer2.Interval = 1000;
+            this.timer2.Interval = 3000;
             this.timer2.Tick += new System.EventHandler(this.timer2_Tick);
+            //
+            // Timer1 (jam berjalan Tanggal Keluar)
+            //
+            this.Timer1.Enabled = true;
+            this.Timer1.Interval = 1000;
+            this.Timer1.Tick += new System.EventHandler(this.Timer1_Tick);
             //
             // statusStrip1
             //
@@ -134,12 +135,12 @@ namespace parkir
             this.lblNoStruk.TabIndex = 37;
             this.lblNoStruk.Text = "Nomor Struk";
             //
-            // txtNoStruk
+            // txtStrukID
             //
-            this.txtNoStruk.Location = new System.Drawing.Point(565, 17);
-            this.txtNoStruk.Name = "txtNoStruk";
-            this.txtNoStruk.Size = new System.Drawing.Size(200, 20);
-            this.txtNoStruk.TabIndex = 0;
+            this.txtStrukID.Location = new System.Drawing.Point(565, 17);
+            this.txtStrukID.Name = "txtStrukID";
+            this.txtStrukID.Size = new System.Drawing.Size(200, 20);
+            this.txtStrukID.TabIndex = 0;
             //
             // btnLoadStruk
             //
@@ -469,7 +470,7 @@ namespace parkir
             this.txtBiayaNginap.Text = "0";
             this.txtBiayaNginap.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             //
-            // frmParkirKeluar
+            // FormParkirKeluar
             //
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -478,7 +479,7 @@ namespace parkir
             this.Controls.Add(this.dgv);
             this.Controls.Add(this.FlowLayoutPanel3);
             this.Controls.Add(this.lblNoStruk);
-            this.Controls.Add(this.txtNoStruk);
+            this.Controls.Add(this.txtStrukID);
             this.Controls.Add(this.btnLoadStruk);
             this.Controls.Add(this.lblNoPolisi);
             this.Controls.Add(this.txtNoPolisi);
@@ -512,9 +513,9 @@ namespace parkir
             this.Controls.Add(this.Label11);
             this.Controls.Add(this.Label12);
             this.Controls.Add(this.txtBiayaNginap);
-            this.Name = "frmParkirKeluar";
+            this.Name = "FormParkirKeluar";
             this.Text = "Parkir - KELUAR";
-            this.Load += new System.EventHandler(this.frmParkirKeluar_Load);
+            this.Load += new System.EventHandler(this.FormParkirKeluar_Load);
             this.statusStrip1.ResumeLayout(false);
             this.statusStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgv)).EndInit();
@@ -526,15 +527,15 @@ namespace parkir
 
         #endregion
 
-        private System.Windows.Forms.Timer timer1;
         private System.Windows.Forms.Timer timer2;
+        internal System.Windows.Forms.Timer Timer1;
         private System.Windows.Forms.StatusStrip statusStrip1;
         private System.Windows.Forms.ToolStripStatusLabel tslPesan;
         internal System.Windows.Forms.DataGridView dgv;
         internal System.Windows.Forms.FlowLayoutPanel FlowLayoutPanel3;
         internal System.Windows.Forms.Button btnReload;
         internal System.Windows.Forms.Label lblNoStruk;
-        internal System.Windows.Forms.TextBox txtNoStruk;
+        internal System.Windows.Forms.TextBox txtStrukID;
         internal System.Windows.Forms.Button btnLoadStruk;
         internal System.Windows.Forms.Label lblNoPolisi;
         internal System.Windows.Forms.TextBox txtNoPolisi;

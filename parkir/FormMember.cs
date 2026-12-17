@@ -1,17 +1,21 @@
-﻿using System;
+﻿using MySqlConnector;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
-using MySqlConnector;
 using static parkir.Program;
 
 namespace parkir
 {
-    public partial class frmMember : Form
+    public partial class FormMember : Form
     {
         string connString = GlobalVar.connString;
-
-        public frmMember()
+        public FormMember()
         {
             InitializeComponent();
         }
@@ -22,7 +26,7 @@ namespace parkir
             {
                 using (var conn = new MySqlConnection(connString))
                 {
-                    string query = "SELECT MemberID, Nama, Alamat, NoKTP, TglJoin, Tipe, Deposit FROM member";
+                    string query = "SELECT MemberID, NamaMember, Alamat, NoKtp FROM member";
 
                     using (var adapter = new MySqlDataAdapter(query, conn))
                     {
@@ -46,30 +50,29 @@ namespace parkir
 
         private void ShowPesan(string pesan, bool bErr = false)
         {
-            tslPesan.BackColor = bErr ? Color.Red : Color.Transparent;
+            if (bErr)
+            {
+                tslPesan.BackColor = Color.Red;
+            }
+            else
+            {
+                tslPesan.BackColor = Color.Transparent;
+            }
             tslPesan.Text = pesan;
             timer1.Start();
         }
-
-        private void timer1_Tick(object sender, EventArgs e)
-        {
-            timer1.Stop();
-            tslPesan.Text = "";
-            tslPesan.BackColor = Color.Transparent;
-        }
-
         private void ResetUI()
         {
             txtMemberID.Clear();
-            txtNama.Clear();
+            txtNamaMember.Clear();
             txtAlamat.Clear();
             txtNoKTP.Clear();
             dtpTglJoin.Value = DateTime.Today;
-            txtDeposit.Text = "0";
             lstTipe.SelectedIndex = 0;
+            txtDeposit.Text = "0";
         }
 
-        private void frmMember_Load(object sender, EventArgs e)
+        private void FormMember_Load(object sender, EventArgs e)
         {
             tslPesan.Text = "";
             LoadData();
@@ -88,12 +91,6 @@ namespace parkir
 
         private void btnSimpan_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtMemberID.Text) || string.IsNullOrWhiteSpace(txtNama.Text))
-            {
-                ShowPesan("Nomor Member dan Nama wajib diisi.", true);
-                return;
-            }
-
             string pesan;
 
             try
@@ -102,11 +99,11 @@ namespace parkir
                 {
                     string sql = @"
                         INSERT INTO member
-                        (MemberID, Nama, Alamat, NoKTP, TglJoin, Tipe, Deposit)
+                        (MemberID, NamaMember, Alamat, NoKTP, TglJoin, Tipe, Deposit)
                         VALUES
-                        (@MemberID, @Nama, @Alamat, @NoKTP, @TglJoin, @Tipe, @Deposit)
+                        (@MemberID, @NamaMember, @Alamat, @NoKTP, @TglJoin, @Tipe, @Deposit)
                         ON DUPLICATE KEY UPDATE
-                            Nama = @Nama,
+                            NamaMember = @NamaMember,
                             Alamat = @Alamat,
                             NoKTP = @NoKTP,
                             TglJoin = @TglJoin,
@@ -115,20 +112,20 @@ namespace parkir
 
                     using (var cmd = new MySqlCommand(sql, conn))
                     {
-                        decimal.TryParse(txtDeposit.Text, out decimal deposit);
-
                         cmd.Parameters.AddWithValue("@MemberID", txtMemberID.Text);
-                        cmd.Parameters.AddWithValue("@Nama", txtNama.Text);
+                        cmd.Parameters.AddWithValue("@NamaMember", txtNamaMember.Text);
                         cmd.Parameters.AddWithValue("@Alamat", txtAlamat.Text);
                         cmd.Parameters.AddWithValue("@NoKTP", txtNoKTP.Text);
                         cmd.Parameters.AddWithValue("@TglJoin", dtpTglJoin.Value.Date);
                         cmd.Parameters.AddWithValue("@Tipe", lstTipe.Text);
+
+                        decimal.TryParse(txtDeposit.Text, out decimal deposit);
                         cmd.Parameters.AddWithValue("@Deposit", deposit);
 
                         conn.Open();
                         cmd.ExecuteNonQuery();
                     }
-
+                    
                     pesan = GlobalVar.psnBG_SimpanOK;
                     LoadData();
                 }
@@ -148,6 +145,7 @@ namespace parkir
                 using (var cmd = new MySqlCommand("DELETE FROM member WHERE MemberID = @MemberID", conn))
                 {
                     cmd.Parameters.AddWithValue("@MemberID", txtMemberID.Text);
+
                     conn.Open();
 
                     ShowPesan(cmd.ExecuteNonQuery() > 0
@@ -165,8 +163,9 @@ namespace parkir
 
         private void LoadRecord(string memberID)
         {
-            string sql = @"SELECT MemberID, Nama, Alamat, NoKTP, TglJoin, Tipe, Deposit
-                           FROM member WHERE MemberID = @MemberID";
+            string sql = @"SELECT MemberID, NamaMember, Alamat, NoKTP,
+                   NULLIF(TglJoin, '0000-00-00') AS TglJoin, Tipe, Deposit
+                   FROM member WHERE MemberID = @MemberID";
 
             try
             {
@@ -181,7 +180,7 @@ namespace parkir
                         if (!r.Read()) return;
 
                         txtMemberID.Text = r["MemberID"].ToString();
-                        txtNama.Text = r["Nama"].ToString();
+                        txtNamaMember.Text = r["NamaMember"].ToString();
                         txtAlamat.Text = r["Alamat"].ToString();
                         txtNoKTP.Text = r["NoKTP"].ToString();
                         txtDeposit.Text = r["Deposit"].ToString();

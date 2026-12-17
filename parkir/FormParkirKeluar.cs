@@ -1,0 +1,348 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using MySqlConnector;
+using static parkir.Program;
+
+namespace parkir
+{
+    public partial class FormParkirKeluar : Form
+    {
+        string connString = GlobalVar.connString;
+
+        // Data parkir yang sedang di-load
+        bool _siap = false;
+        DateTime _tglMasuk;
+        decimal _rate = 1;
+        decimal _feePerJam = 0;
+
+        // Hasil perhitungan terakhir
+        int _lama = 0;
+        decimal _biayaParkir = 0;
+        int _nginap = 0;
+        decimal _biayaNginap = 0;
+        decimal _denda = 0;
+        decimal _total = 0;
+
+        public FormParkirKeluar()
+        {
+            InitializeComponent();
+        }
+
+        private void LoadData()
+        {
+            try
+            {
+                using (var conn = new MySqlConnection(connString))
+                using (var cmd = new MySqlCommand(
+                    "SELECT StrukID, TglMasuk, NoPolisi FROM Parkir WHERE Status='M' ORDER BY StrukID DESC", conn))
+                {
+                    conn.Open();
+
+                    DataTable dt = new DataTable();
+                    new MySqlDataAdapter(cmd).Fill(dt);
+
+                    dgv.DataSource = dt;
+                    dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+                }
+            }
+            catch (MySqlException ex)
+            {
+                ShowPesan("Kesalahan database: " + ex.Message, true);
+            }
+            catch (Exception ex)
+            {
+                ShowPesan("Terjadi kesalahan: " + ex.Message, true);
+            }
+        }
+
+        private void ShowPesan(string pesan, bool bErr = false)
+        {
+            tslPesan.BackColor = bErr ? Color.Red : Color.Transparent;
+            tslPesan.Text = pesan;
+            timer2.Start();
+        }
+
+        // timer2: pesan di status bar hilang sendiri setelah 3 detik
+        private void timer2_Tick(object sender, EventArgs e)
+        {
+            timer2.Stop();
+            tslPesan.Text = "";
+            tslPesan.BackColor = Color.Transparent;
+        }
+
+        // Timer1: jam berjalan (Tanggal Keluar), biaya ikut dihitung ulang tiap detik
+        private void Timer1_Tick(object sender, EventArgs e)
+        {
+            DateTime sekarang = DateTime.Now;
+            txtTglKeluar.Text = sekarang.ToString("yyyy-MM-dd HH:mm:ss");
+
+            if (_siap)
+                HitungBiaya(sekarang);
+        }
+
+        private void HitungBiaya(DateTime keluar)
+        {
+            if (!_siap) return;
+
+            // Lama parkir: jam penuh, minimal 1 jam
+            double jamTotal = (keluar - _tglMasuk).TotalHours;
+            _lama = Math.Max(1, (int)Math.Floor(jamTotal));
+
+            // Biaya parkir = jam x fee per jam x rate (1 normal, 2 weekend, 3 libur nasional)
+            _biayaParkir = _lama * _feePerJam * _rate;
+
+            // Nginap: tiap 24 jam = 1 hari
+            _nginap = _lama / 24;
+            _biayaNginap = _nginap * (decimal)GlobalVar.biayaMenginap;
+
+            _denda = chkStrukHilang.Checked ? (decimal)GlobalVar.strukHilang : 0m;
+
+            // Kalau nginap, yang ditagih tarif nginap (bukan per jam)
+            _total = (_nginap > 0 ? _biayaNginap : _biayaParkir) + _denda;
+
+            txtLamaParkir.Text = _lama.ToString();
+            txtBiayaParkir.Text = _biayaParkir.ToString("0");
+            txtNginap.Text = _nginap.ToString();
+            txtBiayaNginap.Text = _biayaNginap.ToString("0");
+            txtDenda.Text = _denda.ToString("0");
+            txtTotal.Text = _total.ToString("0");
+
+            HitungKembalian();
+        }
+
+        private void HitungKembalian()
+        {
+            decimal.TryParse(txtCash.Text, out decimal cash);
+            txtKembalian.Text = (cash - _total).ToString("0");
+        }
+
+        private void ResetUI()
+        {
+            _siap = false;
+            _lama = 0;
+            _biayaParkir = 0;
+            _nginap = 0;
+            _biayaNginap = 0;
+            _denda = 0;
+            _total = 0;
+            _rate = 1;
+            _feePerJam = 0;
+
+            txtStrukID.Text = "";
+            txtNoPolisi.Text = "";
+            txtTglMasuk.Text = "";
+            txtMemberID.Text = "";
+            txtRateParkir.Text = "0";
+            txtFeePerJam.Text = "0";
+            txtLamaParkir.Text = "0";
+            txtBiayaParkir.Text = "0";
+            chkStrukHilang.Checked = false;
+            txtDenda.Text = "0";
+            txtTotal.Text = "0";
+            txtCash.Text = "0";
+            txtKembalian.Text = "0";
+            txtNginap.Text = "0";
+            txtBiayaNginap.Text = "0";
+
+            btnKeluar.Enabled = false;
+        }
+
+        private void FormParkirKeluar_Load(object sender, EventArgs e)
+        {
+            tslPesan.Text = "";
+            LoadData();
+            ResetUI();
+        }
+
+        private void btnReload_Click(object sender, EventArgs e)
+        {
+            LoadData();
+        }
+
+        private void btnReset_Click(object sender, EventArgs e)
+        {
+            ResetUI();
+            txtStrukID.Focus();
+        }
+
+        // Load data parkir (by Nomor Struk / No Polisi / double-click grid)
+        private void LoadRecord(string kondisi, string nilai)
+        {
+            // 'kondisi' selalu teks tetap dari kode ini; nilai dikirim sebagai parameter
+            string sql = @"
+                SELECT StrukID, NoPolisi, MemberID, TglMasuk, RateParkir, FeePerJam
+                FROM parkir
+                WHERE " + kondisi + @" AND Status='M'
+                ORDER BY TglMasuk DESC
+                LIMIT 1";
+
+            try
+            {
+                using (var conn = new MySqlConnection(connString))
+                using (var cmd = new MySqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@nilai", nilai);
+
+                    conn.Open();
+
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        if (!reader.Read())
+                        {
+                            ShowPesan("Data parkir tidak ditemukan atau kendaraan sudah keluar.", true);
+                            return;
+                        }
+
+                        txtStrukID.Text = reader["StrukID"].ToString();
+                        txtNoPolisi.Text = reader["NoPolisi"].ToString();
+                        txtMemberID.Text = reader["MemberID"].ToString();
+                        txtTglMasuk.Text = reader["TglMasuk"].ToString();
+                        txtRateParkir.Text = reader["RateParkir"].ToString();
+                        txtFeePerJam.Text = reader["FeePerJam"].ToString();
+
+                        _tglMasuk = Convert.ToDateTime(reader["TglMasuk"]);
+                        _rate = reader["RateParkir"] == DBNull.Value ? 1m : Convert.ToDecimal(reader["RateParkir"]);
+                        _feePerJam = reader["FeePerJam"] == DBNull.Value ? 0m : Convert.ToDecimal(reader["FeePerJam"]);
+                    }
+                }
+
+                _siap = true;
+                btnKeluar.Enabled = true;
+                HitungBiaya(DateTime.Now);
+                txtCash.Focus();
+                txtCash.SelectAll();
+
+                ShowPesan("Load Kode Struk : " + txtStrukID.Text);
+            }
+            catch (Exception ex)
+            {
+                ShowPesan("Terjadi kesalahan: " + ex.Message, true);
+            }
+        }
+
+        private void btnLoadStruk_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtStrukID.Text))
+            {
+                ShowPesan("Isi Nomor Struk dulu.", true);
+                return;
+            }
+
+            LoadRecord("StrukID = @nilai", txtStrukID.Text.Trim());
+        }
+
+        private void btnLoadPolisi_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtNoPolisi.Text))
+            {
+                ShowPesan("Isi No Polisi dulu.", true);
+                return;
+            }
+
+            LoadRecord("NoPolisi = @nilai", txtNoPolisi.Text.Trim());
+        }
+
+        private void dgv_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                string strukID = Convert.ToString(dgv.Rows[e.RowIndex].Cells["StrukID"].Value);
+
+                if (!string.IsNullOrEmpty(strukID))
+                {
+                    LoadRecord("StrukID = @nilai", strukID);
+                }
+            }
+        }
+
+        private void chkStrukHilang_CheckedChanged(object sender, EventArgs e)
+        {
+            HitungBiaya(DateTime.Now);
+        }
+
+        private void txtCash_TextChanged(object sender, EventArgs e)
+        {
+            HitungKembalian();
+        }
+
+        private void btnKeluar_Click(object sender, EventArgs e)
+        {
+            if (!_siap)
+            {
+                ShowPesan("Load data parkir dulu (Nomor Struk / No Polisi).", true);
+                return;
+            }
+
+            // Waktu saat tombol diklik = Tanggal Keluar
+            DateTime keluar = DateTime.Now;
+            HitungBiaya(keluar);
+
+            decimal.TryParse(txtCash.Text, out decimal cash);
+            if (cash < _total)
+            {
+                ShowPesan("Cash kurang dari Total Biaya Parkir!", true);
+                return;
+            }
+
+            decimal kembalian = cash - _total;
+
+            try
+            {
+                using (var conn = new MySqlConnection(connString))
+                {
+                    conn.Open();
+
+                    string query = @"
+                        UPDATE parkir SET
+                            Status      = 'K',
+                            TglKeluar   = @tglKeluar,
+                            LamaParkir  = @lamaParkir,
+                            BiayaParkir = @biayaParkir,
+                            Nginap      = @nginap,
+                            BiayaNginap = @biayaNginap,
+                            StrukHilang = @strukHilang,
+                            Denda       = @denda,
+                            TotalBayar  = @totalBayar,
+                            Cash        = @cash,
+                            Kembalian   = @kembalian
+                        WHERE StrukID = @strukID AND Status = 'M'";
+
+                    using (var cmd = new MySqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@tglKeluar", keluar.ToString("yyyy-MM-dd HH:mm:ss"));
+                        cmd.Parameters.AddWithValue("@lamaParkir", _lama);
+                        cmd.Parameters.AddWithValue("@biayaParkir", _biayaParkir);
+                        cmd.Parameters.AddWithValue("@nginap", _nginap);
+                        cmd.Parameters.AddWithValue("@biayaNginap", _biayaNginap);
+                        cmd.Parameters.AddWithValue("@strukHilang", chkStrukHilang.Checked ? 1 : 0);
+                        cmd.Parameters.AddWithValue("@denda", _denda);
+                        cmd.Parameters.AddWithValue("@totalBayar", _total);
+                        cmd.Parameters.AddWithValue("@cash", cash);
+                        cmd.Parameters.AddWithValue("@kembalian", kembalian);
+                        cmd.Parameters.AddWithValue("@strukID", txtStrukID.Text);
+
+                        int hasil = cmd.ExecuteNonQuery();
+
+                        LoadData();
+                        ResetUI();
+
+                        ShowPesan(hasil > 0
+                            ? "Kendaraan berhasil keluar parkiran! Kembalian: " + kembalian.ToString("0")
+                            : "Data tidak ditemukan atau kendaraan sudah keluar!", hasil == 0);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowPesan("Terjadi kesalahan: " + ex.Message, true);
+            }
+        }
+    }
+}

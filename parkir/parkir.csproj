@@ -84,52 +84,61 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="frmMember.cs">
+    <Compile Include="FormInputBox.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmMember.Designer.cs">
-      <DependentUpon>frmMember.cs</DependentUpon>
+    <Compile Include="FormInputBox.Designer.cs">
+      <DependentUpon>FormInputBox.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmMenu.cs">
+    <Compile Include="FormMember.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmMenu.Designer.cs">
-      <DependentUpon>frmMenu.cs</DependentUpon>
+    <Compile Include="FormMember.Designer.cs">
+      <DependentUpon>FormMember.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmParkirKeluar.cs">
+    <Compile Include="FormMenu.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmParkirKeluar.Designer.cs">
-      <DependentUpon>frmParkirKeluar.cs</DependentUpon>
+    <Compile Include="FormMenu.Designer.cs">
+      <DependentUpon>FormMenu.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmParkirMasuk.cs">
+    <Compile Include="FormMobil.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmParkirMasuk.Designer.cs">
-      <DependentUpon>frmParkirMasuk.cs</DependentUpon>
+    <Compile Include="FormMobil.Designer.cs">
+      <DependentUpon>FormMobil.cs</DependentUpon>
     </Compile>
-    <Compile Include="Mobil.cs">
+    <Compile Include="FormParkirKeluar.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Mobil.Designer.cs">
-      <DependentUpon>Mobil.cs</DependentUpon>
+    <Compile Include="FormParkirKeluar.Designer.cs">
+      <DependentUpon>FormParkirKeluar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormParkirMasuk.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormParkirMasuk.Designer.cs">
+      <DependentUpon>FormParkirMasuk.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="frmMember.resx">
-      <DependentUpon>frmMember.cs</DependentUpon>
+    <EmbeddedResource Include="FormInputBox.resx">
+      <DependentUpon>FormInputBox.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmMenu.resx">
-      <DependentUpon>frmMenu.cs</DependentUpon>
+    <EmbeddedResource Include="FormMember.resx">
+      <DependentUpon>FormMember.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmParkirKeluar.resx">
-      <DependentUpon>frmParkirKeluar.cs</DependentUpon>
+    <EmbeddedResource Include="FormMenu.resx">
+      <DependentUpon>FormMenu.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmParkirMasuk.resx">
-      <DependentUpon>frmParkirMasuk.cs</DependentUpon>
+    <EmbeddedResource Include="FormMobil.resx">
+      <DependentUpon>FormMobil.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Mobil.resx">
-      <DependentUpon>Mobil.cs</DependentUpon>
+    <EmbeddedResource Include="FormParkirKeluar.resx">
+      <DependentUpon>FormParkirKeluar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormParkirMasuk.resx">
+      <DependentUpon>FormParkirMasuk.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
