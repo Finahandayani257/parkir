@@ -28,6 +28,47 @@ namespace parkir
         decimal _denda = 0;
         decimal _total = 0;
 
+        private void ResetUI()
+        {
+            _siap = false;
+            _lama = 0;
+            _biayaParkir = 0;
+            _nginap = 0;
+            _biayaNginap = 0;
+            _denda = 0;
+            _total = 0;
+            _rate = 1;
+            _feePerJam = 0;
+
+            txtNoPolisi.Text = "";
+            txtStrukID.Text = "";
+            txtMemberID.Text = "";
+            txtTglMasuk.Text = "";
+            txtRateParkir.Text = "1";
+            txtFeePerJam.Text = "2000";
+
+            txtTglKeluar.Text = "";
+            txtLamaParkir.Text = "0";
+            txtBiayaParkir.Text = "0";
+            txtStrukHilang.Text = "0";
+            chkStrukHilang.Checked = false;
+
+            txtTotal.Text = "0";
+            txtCash.Text = "0";
+            txtKembalian.Text = "0";
+            txtBiayaInap.Text = "0";
+            txtLamaInap.Text = "0";
+
+            btnKeluar.Enabled = false;
+        }
+
+        private void ShowPesan(string pesan, bool bErr = false)
+        {
+            tslPesan.BackColor = bErr ? Color.Red : Color.Transparent;
+            tslPesan.Text = pesan;
+            timer1.Start();
+        }
+
         public FormParkirKeluar()
         {
             InitializeComponent();
@@ -36,6 +77,9 @@ namespace parkir
         private void FormParkirKeluar_Load(object sender, EventArgs e)
         {
             tslPesan.Text = "";
+            timer1.Interval = 3000;
+            timer1.Stop();
+
             LoadData();
             ResetUI();
         }
@@ -71,13 +115,6 @@ namespace parkir
             {
                 ShowPesan("Terjadi kesalahan: " + ex.Message, true);
             }
-        }
-
-        private void ShowPesan(string pesan, bool bErr = false)
-        {
-            tslPesan.BackColor = bErr ? Color.Red : Color.Transparent;
-            tslPesan.Text = pesan;
-            timer1.Start();
         }
 
         private void timer2_Tick(object sender, EventArgs e)
@@ -119,40 +156,6 @@ namespace parkir
         {
             decimal.TryParse(txtCash.Text, out decimal cash);
             txtKembalian.Text = (cash - _total).ToString("0");
-        }
-
-        private void ResetUI()
-        {
-            _siap = false;
-            _lama = 0;
-            _biayaParkir = 0;
-            _nginap = 0;
-            _biayaNginap = 0;
-            _denda = 0;
-            _total = 0;
-            _rate = 1;
-            _feePerJam = 0;
-
-            txtNoPolisi.Text = "";
-            txtStrukID.Text = "";
-            txtMemberID.Text = "";
-            txtTglMasuk.Text = "";
-            txtRateParkir.Text = "1";
-            txtFeePerJam.Text = "2000";
-
-            txtTglKeluar.Text = "";
-            txtLamaParkir.Text = "0";
-            txtBiayaParkir.Text = "0";
-            txtStrukHilang.Text = "0";
-            chkStrukHilang.Checked = false;
-
-            txtTotal.Text = "0";
-            txtCash.Text = "0";
-            txtKembalian.Text = "0";
-            txtBiayaInap.Text = "0";
-            txtLamaInap.Text = "0";
-
-            btnKeluar.Enabled = false;
         }
 
         private void btnReload_Click(object sender, EventArgs e)
