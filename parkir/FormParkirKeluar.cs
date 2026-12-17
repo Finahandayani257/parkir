@@ -33,6 +33,19 @@ namespace parkir
             InitializeComponent();
         }
 
+        private void FormParkirKeluar_Load(object sender, EventArgs e)
+        {
+            tslPesan.Text = "";
+            LoadData();
+            ResetUI();
+        }
+
+        private void Timer1_Tick(object sender, EventArgs e)
+        {
+            tslPesan.Text = "";
+            timer1.Stop();
+        }
+
         private void LoadData()
         {
             try
@@ -64,17 +77,10 @@ namespace parkir
         {
             tslPesan.BackColor = bErr ? Color.Red : Color.Transparent;
             tslPesan.Text = pesan;
-            timer2.Start();
+            timer1.Start();
         }
 
         private void timer2_Tick(object sender, EventArgs e)
-        {
-            timer2.Stop();
-            tslPesan.Text = "";
-            tslPesan.BackColor = Color.Transparent;
-        }
-
-        private void Timer1_Tick(object sender, EventArgs e)
         {
             DateTime sekarang = DateTime.Now;
             txtTglKeluar.Text = sekarang.ToString("yyyy-MM-dd HH:mm:ss");
@@ -147,13 +153,6 @@ namespace parkir
             txtLamaInap.Text = "0";
 
             btnKeluar.Enabled = false;
-        }
-
-        private void FormParkirKeluar_Load(object sender, EventArgs e)
-        {
-            tslPesan.Text = "";
-            LoadData();
-            ResetUI();
         }
 
         private void btnReload_Click(object sender, EventArgs e)

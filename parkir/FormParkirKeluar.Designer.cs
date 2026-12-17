@@ -18,8 +18,8 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
+            this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.timer2 = new System.Windows.Forms.Timer(this.components);
-            this.Timer1 = new System.Windows.Forms.Timer(this.components);
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.tslPesan = new System.Windows.Forms.ToolStripStatusLabel();
             this.dgv = new System.Windows.Forms.DataGridView();
@@ -65,16 +65,16 @@
             this.FlowLayoutPanel3.SuspendLayout();
             this.SuspendLayout();
             //
-            // timer2 (pesan status bar)
+            // timer1 (pesan status bar)
             //
-            this.timer2.Interval = 3000;
+            this.timer1.Interval = 3000;
+            this.timer1.Tick += new System.EventHandler(this.Timer1_Tick);
+            //
+            // timer2 (jam berjalan Tanggal Keluar)
+            //
+            this.timer2.Enabled = true;
+            this.timer2.Interval = 1000;
             this.timer2.Tick += new System.EventHandler(this.timer2_Tick);
-            //
-            // Timer1 (jam berjalan Tanggal Keluar)
-            //
-            this.Timer1.Enabled = true;
-            this.Timer1.Interval = 1000;
-            this.Timer1.Tick += new System.EventHandler(this.Timer1_Tick);
             //
             // statusStrip1
             //
@@ -539,8 +539,8 @@
 
         #endregion
 
-        private System.Windows.Forms.Timer timer2;
-        internal System.Windows.Forms.Timer Timer1;
+        private System.Windows.Forms.Timer timer1;
+        internal System.Windows.Forms.Timer timer2;
         private System.Windows.Forms.StatusStrip statusStrip1;
         private System.Windows.Forms.ToolStripStatusLabel tslPesan;
         internal System.Windows.Forms.DataGridView dgv;
