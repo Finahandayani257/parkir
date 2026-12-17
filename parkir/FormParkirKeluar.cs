@@ -360,7 +360,15 @@ namespace parkir
 
         private void txtCash_TextChanged(object sender, EventArgs e)
         {
-            HitungBiayaParkir();
+            if (double.TryParse(txtCash.Text, out double lCash) &&
+                double.TryParse(txtTotal.Text, out double lTotal))
+            {
+                txtKembalian.Text = (lCash - lTotal).ToString();
+            }
+            else
+            {
+                txtKembalian.Text = "0";
+            }
         }
 
         private void btnKeluar_Click(object sender, EventArgs e)
