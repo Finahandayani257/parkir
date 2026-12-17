@@ -17,9 +17,6 @@ namespace parkir
         string connString = GlobalVar.connString;
 
         bool _siap = false;
-        DateTime _tglMasuk;
-        decimal _rate = 1;
-        decimal _feePerJam = 0;
 
         int _lama = 0;
         decimal _biayaParkir = 0;
@@ -37,8 +34,6 @@ namespace parkir
             _biayaNginap = 0;
             _denda = 0;
             _total = 0;
-            _rate = 1;
-            _feePerJam = 0;
 
             txtNoPolisi.Text = "";
             txtStrukID.Text = "";
@@ -148,9 +143,6 @@ namespace parkir
                             txtRateParkir.Text = reader["RateParkir"].ToString();
                             txtFeePerJam.Text = reader["FeePerJam"].ToString();
 
-                            _tglMasuk = Convert.ToDateTime(reader["TglMasuk"]);
-                            _rate = reader["RateParkir"] == DBNull.Value ? 1m : Convert.ToDecimal(reader["RateParkir"]);
-                            _feePerJam = reader["FeePerJam"] == DBNull.Value ? 0m : Convert.ToDecimal(reader["FeePerJam"]);
                             _siap = true;
 
                             btnKeluar.Enabled = true;
@@ -166,7 +158,7 @@ namespace parkir
 
                 txtTglKeluar.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
                 cekTotalHari();
-                HitungBiaya(DateTime.Now);
+                HitungBiayaParkir();
             }
             catch (Exception ex)
             {
@@ -207,39 +199,77 @@ namespace parkir
             txtTglKeluar.Text = sekarang.ToString("yyyy-MM-dd HH:mm:ss");
 
             if (_siap)
-                HitungBiaya(sekarang);
+            {
+                cekTotalHari();
+                HitungBiayaParkir();
+            }
         }
 
-        private void HitungBiaya(DateTime keluar)
+        private bool HitungBiayaParkir()
         {
-            if (!_siap) return;
+            if (!DateTime.TryParse(txtTglMasuk.Text, out DateTime masuk) ||
+                !DateTime.TryParse(txtTglKeluar.Text, out DateTime keluar))
+                return false;
 
-            double jamTotal = (keluar - _tglMasuk).TotalHours;
-            _lama = Math.Max(1, (int)Math.Floor(jamTotal));
+            if (keluar < masuk) return false;
 
-            _biayaParkir = _lama * _feePerJam * _rate;
+            if (!double.TryParse(txtFeePerJam.Text, out double feePerJam) ||
+                !double.TryParse(txtRateParkir.Text, out double rateParkir) ||
+                !double.TryParse(txtCash.Text, out double cash))
+                return false;
 
-            _nginap = _lama / 24;
-            _biayaNginap = _nginap * (decimal)GlobalVar.biayaMenginap;
+            double totalJam = (keluar - masuk).TotalHours;
 
-            _denda = chkStrukHilang.Checked ? (decimal)GlobalVar.strukHilang : 0m;
+            int lamaParkir = Math.Max(1, (int)totalJam);
 
-            _total = (_nginap > 0 ? _biayaNginap : _biayaParkir) + _denda;
+            double biayaParkir = totalJam <= 0
+                ? feePerJam
+                : rateParkir * feePerJam * lamaParkir;
 
-            txtLamaParkir.Text = _lama.ToString();
-            txtBiayaParkir.Text = _biayaParkir.ToString("0");
-            txtLamaInap.Text = _nginap.ToString();
-            txtBiayaInap.Text = _biayaNginap.ToString("0");
-            txtStrukHilang.Text = _denda.ToString("0");
-            txtTotal.Text = _total.ToString("0");
+            double hilangStruk = 0;
 
-            HitungKembalian();
+            if (chkStrukHilang.Checked)
+            {
+                if (!double.TryParse(txtStrukHilang.Text, out hilangStruk))
+                    return false;
+            }
+
+            int lamaInap = int.TryParse(txtLamaInap.Text, out int nLamaInap)
+                ? nLamaInap : 0;
+
+            double totalParkir;
+
+            if (lamaInap > 0)
+            {
+                totalParkir = lamaInap * GlobalVar.biayaMenginap + hilangStruk;
+                txtBiayaInap.Text = totalParkir.ToString();
+            }
+            else
+            {
+                totalParkir = biayaParkir + hilangStruk;
+            }
+
+            double kembalian = cash - totalParkir;
+
+            _nginap = lamaInap;
+            _biayaNginap = (decimal)(lamaInap * GlobalVar.biayaMenginap);
+            _denda = (decimal)hilangStruk;
+
+            ShowHitungan(lamaParkir, biayaParkir, totalParkir, kembalian);
+
+            return true;
         }
 
-        private void HitungKembalian()
+        private void ShowHitungan(int lamaParkir, double biayaParkir, double totalParkir, double kembalian)
         {
-            decimal.TryParse(txtCash.Text, out decimal cash);
-            txtKembalian.Text = (cash - _total).ToString("0");
+            _lama = lamaParkir;
+            _biayaParkir = (decimal)biayaParkir;
+            _total = (decimal)totalParkir;
+
+            txtLamaParkir.Text = lamaParkir.ToString();
+            txtBiayaParkir.Text = biayaParkir.ToString("0");
+            txtTotal.Text = totalParkir.ToString("0");
+            txtKembalian.Text = kembalian.ToString("0");
         }
 
         private void btnReset_Click(object sender, EventArgs e)
@@ -281,15 +311,14 @@ namespace parkir
                         txtRateParkir.Text = reader["RateParkir"].ToString();
                         txtFeePerJam.Text = reader["FeePerJam"].ToString();
 
-                        _tglMasuk = Convert.ToDateTime(reader["TglMasuk"]);
-                        _rate = reader["RateParkir"] == DBNull.Value ? 1m : Convert.ToDecimal(reader["RateParkir"]);
-                        _feePerJam = reader["FeePerJam"] == DBNull.Value ? 0m : Convert.ToDecimal(reader["FeePerJam"]);
                     }
                 }
 
                 _siap = true;
                 btnKeluar.Enabled = true;
-                HitungBiaya(DateTime.Now);
+                txtTglKeluar.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                cekTotalHari();
+                HitungBiayaParkir();
                 txtCash.Focus();
                 txtCash.SelectAll();
 
@@ -325,12 +354,13 @@ namespace parkir
 
         private void chkStrukHilang_CheckedChanged(object sender, EventArgs e)
         {
-            HitungBiaya(DateTime.Now);
+            txtStrukHilang.Text = chkStrukHilang.Checked ? GlobalVar.strukHilang.ToString() : "0";
+            HitungBiayaParkir();
         }
 
         private void txtCash_TextChanged(object sender, EventArgs e)
         {
-            HitungKembalian();
+            HitungBiayaParkir();
         }
 
         private void btnKeluar_Click(object sender, EventArgs e)
@@ -342,7 +372,13 @@ namespace parkir
             }
 
             DateTime keluar = DateTime.Now;
-            HitungBiaya(keluar);
+            txtTglKeluar.Text = keluar.ToString("yyyy-MM-dd HH:mm:ss");
+            cekTotalHari();
+            if (!HitungBiayaParkir())
+            {
+                ShowPesan("Isi Cash dengan angka!", true);
+                return;
+            }
 
             decimal.TryParse(txtCash.Text, out decimal cash);
             if (cash < _total)
