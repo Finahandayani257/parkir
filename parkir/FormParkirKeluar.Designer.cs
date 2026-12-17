@@ -46,7 +46,7 @@
             this.Label6 = new System.Windows.Forms.Label();
             this.txtBiayaParkir = new System.Windows.Forms.TextBox();
             this.chkStrukHilang = new System.Windows.Forms.CheckBox();
-            this.txtDenda = new System.Windows.Forms.TextBox();
+            this.txtStrukHilang = new System.Windows.Forms.TextBox();
             this.Label7 = new System.Windows.Forms.Label();
             this.txtTotal = new System.Windows.Forms.TextBox();
             this.Label8 = new System.Windows.Forms.Label();
@@ -56,10 +56,10 @@
             this.btnKeluar = new System.Windows.Forms.Button();
             this.btnReset = new System.Windows.Forms.Button();
             this.Label10 = new System.Windows.Forms.Label();
-            this.txtNginap = new System.Windows.Forms.TextBox();
+            this.txtLamaInap = new System.Windows.Forms.TextBox();
             this.Label11 = new System.Windows.Forms.Label();
             this.Label12 = new System.Windows.Forms.Label();
-            this.txtBiayaNginap = new System.Windows.Forms.TextBox();
+            this.txtBiayaInap = new System.Windows.Forms.TextBox();
             this.statusStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgv)).BeginInit();
             this.FlowLayoutPanel3.SuspendLayout();
@@ -333,17 +333,17 @@
             this.chkStrukHilang.UseVisualStyleBackColor = true;
             this.chkStrukHilang.CheckedChanged += new System.EventHandler(this.chkStrukHilang_CheckedChanged);
             //
-            // txtDenda
+            // txtStrukHilang
             //
-            this.txtDenda.BackColor = System.Drawing.SystemColors.Window;
-            this.txtDenda.Location = new System.Drawing.Point(565, 316);
-            this.txtDenda.Name = "txtDenda";
-            this.txtDenda.ReadOnly = true;
-            this.txtDenda.Size = new System.Drawing.Size(200, 20);
-            this.txtDenda.TabIndex = 27;
-            this.txtDenda.TabStop = false;
-            this.txtDenda.Text = "0";
-            this.txtDenda.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txtStrukHilang.BackColor = System.Drawing.SystemColors.Window;
+            this.txtStrukHilang.Location = new System.Drawing.Point(565, 316);
+            this.txtStrukHilang.Name = "txtStrukHilang";
+            this.txtStrukHilang.ReadOnly = true;
+            this.txtStrukHilang.Size = new System.Drawing.Size(200, 20);
+            this.txtStrukHilang.TabIndex = 27;
+            this.txtStrukHilang.TabStop = false;
+            this.txtStrukHilang.Text = "0";
+            this.txtStrukHilang.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             //
             // Label7
             //
@@ -438,17 +438,17 @@
             this.Label10.TabIndex = 25;
             this.Label10.Text = "Nginap";
             //
-            // txtNginap
+            // txtLamaInap
             //
-            this.txtNginap.BackColor = System.Drawing.SystemColors.Window;
-            this.txtNginap.Location = new System.Drawing.Point(960, 236);
-            this.txtNginap.Name = "txtNginap";
-            this.txtNginap.ReadOnly = true;
-            this.txtNginap.Size = new System.Drawing.Size(60, 20);
-            this.txtNginap.TabIndex = 30;
-            this.txtNginap.TabStop = false;
-            this.txtNginap.Text = "0";
-            this.txtNginap.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txtLamaInap.BackColor = System.Drawing.SystemColors.Window;
+            this.txtLamaInap.Location = new System.Drawing.Point(960, 236);
+            this.txtLamaInap.Name = "txtLamaInap";
+            this.txtLamaInap.ReadOnly = true;
+            this.txtLamaInap.Size = new System.Drawing.Size(60, 20);
+            this.txtLamaInap.TabIndex = 30;
+            this.txtLamaInap.TabStop = false;
+            this.txtLamaInap.Text = "0";
+            this.txtLamaInap.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             //
             // Label11
             //
@@ -470,17 +470,17 @@
             this.Label12.TabIndex = 23;
             this.Label12.Text = "Biaya nginap";
             //
-            // txtBiayaNginap
+            // txtBiayaInap
             //
-            this.txtBiayaNginap.BackColor = System.Drawing.SystemColors.Window;
-            this.txtBiayaNginap.Location = new System.Drawing.Point(960, 294);
-            this.txtBiayaNginap.Name = "txtBiayaNginap";
-            this.txtBiayaNginap.ReadOnly = true;
-            this.txtBiayaNginap.Size = new System.Drawing.Size(125, 20);
-            this.txtBiayaNginap.TabIndex = 31;
-            this.txtBiayaNginap.TabStop = false;
-            this.txtBiayaNginap.Text = "0";
-            this.txtBiayaNginap.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txtBiayaInap.BackColor = System.Drawing.SystemColors.Window;
+            this.txtBiayaInap.Location = new System.Drawing.Point(960, 294);
+            this.txtBiayaInap.Name = "txtBiayaInap";
+            this.txtBiayaInap.ReadOnly = true;
+            this.txtBiayaInap.Size = new System.Drawing.Size(125, 20);
+            this.txtBiayaInap.TabIndex = 31;
+            this.txtBiayaInap.TabStop = false;
+            this.txtBiayaInap.Text = "0";
+            this.txtBiayaInap.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             //
             // FormParkirKeluar
             //
@@ -511,7 +511,7 @@
             this.Controls.Add(this.Label6);
             this.Controls.Add(this.txtBiayaParkir);
             this.Controls.Add(this.chkStrukHilang);
-            this.Controls.Add(this.txtDenda);
+            this.Controls.Add(this.txtStrukHilang);
             this.Controls.Add(this.Label7);
             this.Controls.Add(this.txtTotal);
             this.Controls.Add(this.Label8);
@@ -521,10 +521,10 @@
             this.Controls.Add(this.btnKeluar);
             this.Controls.Add(this.btnReset);
             this.Controls.Add(this.Label10);
-            this.Controls.Add(this.txtNginap);
+            this.Controls.Add(this.txtLamaInap);
             this.Controls.Add(this.Label11);
             this.Controls.Add(this.Label12);
-            this.Controls.Add(this.txtBiayaNginap);
+            this.Controls.Add(this.txtBiayaInap);
             this.Name = "FormParkirKeluar";
             this.Text = "Parkir - KELUAR";
             this.Load += new System.EventHandler(this.FormParkirKeluar_Load);
@@ -567,7 +567,7 @@
         internal System.Windows.Forms.Label Label6;
         internal System.Windows.Forms.TextBox txtBiayaParkir;
         internal System.Windows.Forms.CheckBox chkStrukHilang;
-        internal System.Windows.Forms.TextBox txtDenda;
+        internal System.Windows.Forms.TextBox txtStrukHilang;
         internal System.Windows.Forms.Label Label7;
         internal System.Windows.Forms.TextBox txtTotal;
         internal System.Windows.Forms.Label Label8;
@@ -577,9 +577,9 @@
         internal System.Windows.Forms.Button btnKeluar;
         internal System.Windows.Forms.Button btnReset;
         internal System.Windows.Forms.Label Label10;
-        internal System.Windows.Forms.TextBox txtNginap;
+        internal System.Windows.Forms.TextBox txtLamaInap;
         internal System.Windows.Forms.Label Label11;
         internal System.Windows.Forms.Label Label12;
-        internal System.Windows.Forms.TextBox txtBiayaNginap;
+        internal System.Windows.Forms.TextBox txtBiayaInap;
     }
 }

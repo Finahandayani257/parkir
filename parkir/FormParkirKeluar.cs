@@ -109,9 +109,9 @@ namespace parkir
 
             txtLamaParkir.Text = _lama.ToString();
             txtBiayaParkir.Text = _biayaParkir.ToString("0");
-            txtNginap.Text = _nginap.ToString();
-            txtBiayaNginap.Text = _biayaNginap.ToString("0");
-            txtDenda.Text = _denda.ToString("0");
+            txtLamaInap.Text = _nginap.ToString();
+            txtBiayaInap.Text = _biayaNginap.ToString("0");
+            txtStrukHilang.Text = _denda.ToString("0");
             txtTotal.Text = _total.ToString("0");
 
             HitungKembalian();
@@ -135,21 +135,24 @@ namespace parkir
             _rate = 1;
             _feePerJam = 0;
 
-            txtStrukID.Text = "";
             txtNoPolisi.Text = "";
-            txtTglMasuk.Text = "";
+            txtStrukID.Text = "";
             txtMemberID.Text = "";
-            txtRateParkir.Text = "0";
-            txtFeePerJam.Text = "0";
+            txtTglMasuk.Text = "";
+            txtRateParkir.Text = "1";
+            txtFeePerJam.Text = "2000";
+
+            txtTglKeluar.Text = "";
             txtLamaParkir.Text = "0";
             txtBiayaParkir.Text = "0";
+            txtStrukHilang.Text = "0";
             chkStrukHilang.Checked = false;
-            txtDenda.Text = "0";
+
             txtTotal.Text = "0";
             txtCash.Text = "0";
             txtKembalian.Text = "0";
-            txtNginap.Text = "0";
-            txtBiayaNginap.Text = "0";
+            txtBiayaInap.Text = "0";
+            txtLamaInap.Text = "0";
 
             btnKeluar.Enabled = false;
         }
