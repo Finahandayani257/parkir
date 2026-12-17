@@ -31,6 +31,11 @@ namespace parkir
             BukaForm(new frmParkirMasuk());
         }
 
+        private void keluarParkirToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            BukaForm(new frmParkirKeluar());
+        }
+
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Close();

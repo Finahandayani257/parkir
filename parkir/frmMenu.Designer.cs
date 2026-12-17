@@ -25,6 +25,7 @@
             this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.parkirToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.masukToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.keluarParkirToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             //
@@ -80,7 +81,8 @@
             // parkirToolStripMenuItem
             //
             this.parkirToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.masukToolStripMenuItem});
+            this.masukToolStripMenuItem,
+            this.keluarParkirToolStripMenuItem});
             this.parkirToolStripMenuItem.Name = "parkirToolStripMenuItem";
             this.parkirToolStripMenuItem.Size = new System.Drawing.Size(60, 24);
             this.parkirToolStripMenuItem.Text = "Parkir";
@@ -91,6 +93,13 @@
             this.masukToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
             this.masukToolStripMenuItem.Text = "Masuk";
             this.masukToolStripMenuItem.Click += new System.EventHandler(this.masukToolStripMenuItem_Click);
+            // 
+            // keluarParkirToolStripMenuItem
+            // 
+            this.keluarParkirToolStripMenuItem.Name = "keluarParkirToolStripMenuItem";
+            this.keluarParkirToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.keluarParkirToolStripMenuItem.Text = "Keluar";
+            this.keluarParkirToolStripMenuItem.Click += new System.EventHandler(this.keluarParkirToolStripMenuItem_Click);
             //
             // frmMenu
             //
@@ -119,5 +128,6 @@
         private System.Windows.Forms.ToolStripMenuItem exitToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem parkirToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem masukToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem keluarParkirToolStripMenuItem;
     }
 }
