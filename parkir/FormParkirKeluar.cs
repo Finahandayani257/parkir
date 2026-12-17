@@ -16,13 +16,11 @@ namespace parkir
     {
         string connString = GlobalVar.connString;
 
-        // Data parkir yang sedang di-load
         bool _siap = false;
         DateTime _tglMasuk;
         decimal _rate = 1;
         decimal _feePerJam = 0;
 
-        // Hasil perhitungan terakhir
         int _lama = 0;
         decimal _biayaParkir = 0;
         int _nginap = 0;
@@ -69,7 +67,6 @@ namespace parkir
             timer2.Start();
         }
 
-        // timer2: pesan di status bar hilang sendiri setelah 3 detik
         private void timer2_Tick(object sender, EventArgs e)
         {
             timer2.Stop();
@@ -77,7 +74,6 @@ namespace parkir
             tslPesan.BackColor = Color.Transparent;
         }
 
-        // Timer1: jam berjalan (Tanggal Keluar), biaya ikut dihitung ulang tiap detik
         private void Timer1_Tick(object sender, EventArgs e)
         {
             DateTime sekarang = DateTime.Now;
@@ -91,20 +87,16 @@ namespace parkir
         {
             if (!_siap) return;
 
-            // Lama parkir: jam penuh, minimal 1 jam
             double jamTotal = (keluar - _tglMasuk).TotalHours;
             _lama = Math.Max(1, (int)Math.Floor(jamTotal));
 
-            // Biaya parkir = jam x fee per jam x rate (1 normal, 2 weekend, 3 libur nasional)
             _biayaParkir = _lama * _feePerJam * _rate;
 
-            // Nginap: tiap 24 jam = 1 hari
             _nginap = _lama / 24;
             _biayaNginap = _nginap * (decimal)GlobalVar.biayaMenginap;
 
             _denda = chkStrukHilang.Checked ? (decimal)GlobalVar.strukHilang : 0m;
 
-            // Kalau nginap, yang ditagih tarif nginap (bukan per jam)
             _total = (_nginap > 0 ? _biayaNginap : _biayaParkir) + _denda;
 
             txtLamaParkir.Text = _lama.ToString();
@@ -175,10 +167,8 @@ namespace parkir
             txtStrukID.Focus();
         }
 
-        // Load data parkir (by Nomor Struk / No Polisi / double-click grid)
         private void LoadRecord(string kondisi, string nilai)
         {
-            // 'kondisi' selalu teks tetap dari kode ini; nilai dikirim sebagai parameter
             string sql = @"
                 SELECT StrukID, NoPolisi, MemberID, TglMasuk, RateParkir, FeePerJam
                 FROM parkir
@@ -283,7 +273,6 @@ namespace parkir
                 return;
             }
 
-            // Waktu saat tombol diklik = Tanggal Keluar
             DateTime keluar = DateTime.Now;
             HitungBiaya(keluar);
 
