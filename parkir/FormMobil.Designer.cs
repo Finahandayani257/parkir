@@ -159,7 +159,9 @@
 			// 
 			// txtNamaMember
 			// 
-			this.txtNamaMember.Enabled = false;
+			this.txtNamaMember.BackColor = System.Drawing.SystemColors.Window;
+			this.txtNamaMember.ReadOnly = true;
+			this.txtNamaMember.TabStop = false;
 			this.txtNamaMember.Location = new System.Drawing.Point(600, 248);
 			this.txtNamaMember.Name = "txtNamaMember";
 			this.txtNamaMember.Size = new System.Drawing.Size(190, 20);
@@ -240,7 +242,9 @@
 			// 
 			// txtMobilID
 			// 
-			this.txtMobilID.Enabled = false;
+			this.txtMobilID.BackColor = System.Drawing.SystemColors.Window;
+			this.txtMobilID.ReadOnly = true;
+			this.txtMobilID.TabStop = false;
 			this.txtMobilID.Location = new System.Drawing.Point(599, 56);
 			this.txtMobilID.Name = "txtMobilID";
 			this.txtMobilID.Size = new System.Drawing.Size(190, 20);

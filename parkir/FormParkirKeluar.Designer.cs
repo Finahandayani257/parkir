@@ -191,6 +191,7 @@
             //
             // txtTglMasuk
             //
+            this.txtTglMasuk.BackColor = System.Drawing.SystemColors.Window;
             this.txtTglMasuk.Location = new System.Drawing.Point(565, 94);
             this.txtTglMasuk.Name = "txtTglMasuk";
             this.txtTglMasuk.ReadOnly = true;
@@ -209,6 +210,7 @@
             //
             // txtMemberID
             //
+            this.txtMemberID.BackColor = System.Drawing.SystemColors.Window;
             this.txtMemberID.Location = new System.Drawing.Point(565, 124);
             this.txtMemberID.Name = "txtMemberID";
             this.txtMemberID.ReadOnly = true;
@@ -227,6 +229,7 @@
             //
             // txtRateParkir
             //
+            this.txtRateParkir.BackColor = System.Drawing.SystemColors.Window;
             this.txtRateParkir.Location = new System.Drawing.Point(565, 154);
             this.txtRateParkir.Name = "txtRateParkir";
             this.txtRateParkir.ReadOnly = true;
@@ -247,6 +250,7 @@
             //
             // txtFeePerJam
             //
+            this.txtFeePerJam.BackColor = System.Drawing.SystemColors.Window;
             this.txtFeePerJam.Location = new System.Drawing.Point(565, 184);
             this.txtFeePerJam.Name = "txtFeePerJam";
             this.txtFeePerJam.ReadOnly = true;
@@ -268,6 +272,7 @@
             //
             // txtTglKeluar
             //
+            this.txtTglKeluar.BackColor = System.Drawing.SystemColors.Window;
             this.txtTglKeluar.Location = new System.Drawing.Point(565, 224);
             this.txtTglKeluar.Name = "txtTglKeluar";
             this.txtTglKeluar.ReadOnly = true;
@@ -286,6 +291,7 @@
             //
             // txtLamaParkir
             //
+            this.txtLamaParkir.BackColor = System.Drawing.SystemColors.Window;
             this.txtLamaParkir.Location = new System.Drawing.Point(565, 256);
             this.txtLamaParkir.Name = "txtLamaParkir";
             this.txtLamaParkir.ReadOnly = true;
@@ -306,6 +312,7 @@
             //
             // txtBiayaParkir
             //
+            this.txtBiayaParkir.BackColor = System.Drawing.SystemColors.Window;
             this.txtBiayaParkir.Location = new System.Drawing.Point(565, 286);
             this.txtBiayaParkir.Name = "txtBiayaParkir";
             this.txtBiayaParkir.ReadOnly = true;
@@ -328,6 +335,7 @@
             //
             // txtDenda
             //
+            this.txtDenda.BackColor = System.Drawing.SystemColors.Window;
             this.txtDenda.Location = new System.Drawing.Point(565, 316);
             this.txtDenda.Name = "txtDenda";
             this.txtDenda.ReadOnly = true;
@@ -348,6 +356,7 @@
             //
             // txtTotal
             //
+            this.txtTotal.BackColor = System.Drawing.SystemColors.Window;
             this.txtTotal.Location = new System.Drawing.Point(960, 17);
             this.txtTotal.Name = "txtTotal";
             this.txtTotal.ReadOnly = true;
@@ -387,6 +396,7 @@
             //
             // txtKembalian
             //
+            this.txtKembalian.BackColor = System.Drawing.SystemColors.Window;
             this.txtKembalian.Location = new System.Drawing.Point(960, 77);
             this.txtKembalian.Name = "txtKembalian";
             this.txtKembalian.ReadOnly = true;
@@ -430,6 +440,7 @@
             //
             // txtNginap
             //
+            this.txtNginap.BackColor = System.Drawing.SystemColors.Window;
             this.txtNginap.Location = new System.Drawing.Point(960, 236);
             this.txtNginap.Name = "txtNginap";
             this.txtNginap.ReadOnly = true;
@@ -461,6 +472,7 @@
             //
             // txtBiayaNginap
             //
+            this.txtBiayaNginap.BackColor = System.Drawing.SystemColors.Window;
             this.txtBiayaNginap.Location = new System.Drawing.Point(960, 294);
             this.txtBiayaNginap.Name = "txtBiayaNginap";
             this.txtBiayaNginap.ReadOnly = true;

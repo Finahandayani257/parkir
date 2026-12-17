@@ -86,7 +86,9 @@
 			// 
 			// txtTglMasuk
 			// 
-			this.txtTglMasuk.Enabled = false;
+			this.txtTglMasuk.BackColor = System.Drawing.SystemColors.Window;
+			this.txtTglMasuk.ReadOnly = true;
+			this.txtTglMasuk.TabStop = false;
 			this.txtTglMasuk.Location = new System.Drawing.Point(462, 75);
 			this.txtTglMasuk.Name = "txtTglMasuk";
 			this.txtTglMasuk.Size = new System.Drawing.Size(190, 20);
@@ -174,7 +176,9 @@
 			// 
 			// txtStrukID
 			// 
-			this.txtStrukID.Enabled = false;
+			this.txtStrukID.BackColor = System.Drawing.SystemColors.Window;
+			this.txtStrukID.ReadOnly = true;
+			this.txtStrukID.TabStop = false;
 			this.txtStrukID.Location = new System.Drawing.Point(462, 49);
 			this.txtStrukID.Name = "txtStrukID";
 			this.txtStrukID.Size = new System.Drawing.Size(190, 20);
@@ -210,7 +214,9 @@
 			// 
 			// txtRateParkir
 			// 
-			this.txtRateParkir.Enabled = false;
+			this.txtRateParkir.BackColor = System.Drawing.SystemColors.Window;
+			this.txtRateParkir.ReadOnly = true;
+			this.txtRateParkir.TabStop = false;
 			this.txtRateParkir.Location = new System.Drawing.Point(462, 127);
 			this.txtRateParkir.Name = "txtRateParkir";
 			this.txtRateParkir.Size = new System.Drawing.Size(190, 20);
@@ -227,7 +233,9 @@
 			// 
 			// txtMemberID
 			// 
-			this.txtMemberID.Enabled = false;
+			this.txtMemberID.BackColor = System.Drawing.SystemColors.Window;
+			this.txtMemberID.ReadOnly = true;
+			this.txtMemberID.TabStop = false;
 			this.txtMemberID.Location = new System.Drawing.Point(462, 101);
 			this.txtMemberID.Name = "txtMemberID";
 			this.txtMemberID.Size = new System.Drawing.Size(190, 20);
@@ -235,7 +243,9 @@
 			// 
 			// txtFeePerJam
 			// 
-			this.txtFeePerJam.Enabled = false;
+			this.txtFeePerJam.BackColor = System.Drawing.SystemColors.Window;
+			this.txtFeePerJam.ReadOnly = true;
+			this.txtFeePerJam.TabStop = false;
 			this.txtFeePerJam.Location = new System.Drawing.Point(462, 153);
 			this.txtFeePerJam.Name = "txtFeePerJam";
 			this.txtFeePerJam.Size = new System.Drawing.Size(190, 20);

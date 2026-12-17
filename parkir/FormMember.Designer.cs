@@ -165,7 +165,9 @@
             // 
             // txtMemberID
             // 
-            this.txtMemberID.Enabled = false;
+            this.txtMemberID.BackColor = System.Drawing.SystemColors.Window;
+            this.txtMemberID.ReadOnly = true;
+            this.txtMemberID.TabStop = false;
             this.txtMemberID.Location = new System.Drawing.Point(585, 55);
             this.txtMemberID.Name = "txtMemberID";
             this.txtMemberID.Size = new System.Drawing.Size(190, 20);
