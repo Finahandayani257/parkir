@@ -108,6 +108,25 @@ namespace parkir
             ResetUI();
         }
 
+        private void dgv_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                string strukID = Convert.ToString(dgv.Rows[e.RowIndex].Cells["StrukID"].Value);
+
+                if (!string.IsNullOrEmpty(strukID))
+                {
+                    LoadRecord(strukID);
+                    ShowPesan("Load Kode Struk : " + strukID);
+                }
+            }
+        }
+
+        private void LoadRecord(string strukID)
+        {
+            LoadRecord("StrukID = @nilai", strukID);
+        }
+
         private void LoadData()
         {
             try
@@ -255,19 +274,6 @@ namespace parkir
             }
 
             LoadRecord("NoPolisi = @nilai", txtNoPolisi.Text.Trim());
-        }
-
-        private void dgv_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex >= 0)
-            {
-                string strukID = Convert.ToString(dgv.Rows[e.RowIndex].Cells["StrukID"].Value);
-
-                if (!string.IsNullOrEmpty(strukID))
-                {
-                    LoadRecord("StrukID = @nilai", strukID);
-                }
-            }
         }
 
         private void chkStrukHilang_CheckedChanged(object sender, EventArgs e)
