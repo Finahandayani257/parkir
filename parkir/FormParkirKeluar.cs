@@ -117,14 +117,61 @@ namespace parkir
                 if (!string.IsNullOrEmpty(strukID))
                 {
                     LoadRecord(strukID);
-                    ShowPesan("Load Kode Struk : " + strukID);
+                    if (_siap) ShowPesan("Load Kode Struk : " + strukID);
                 }
             }
         }
 
         private void LoadRecord(string strukID)
         {
-            LoadRecord("StrukID = @nilai", strukID);
+            ResetUI();
+
+            try
+            {
+                using (var conn = new MySqlConnection(connString))
+                using (var cmd = new MySqlCommand(@"
+                    SELECT strukID, noPolisi, memberID, tglMasuk, rateParkir, feePerJam
+                    FROM parkir WHERE strukID=@strukID AND status='M'", conn))
+                {
+                    cmd.Parameters.AddWithValue("@strukID", strukID);
+
+                    conn.Open();
+
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            txtNoPolisi.Text = reader["NoPolisi"].ToString();
+                            txtStrukID.Text = reader["StrukID"].ToString();
+                            txtMemberID.Text = reader["MemberID"].ToString();
+                            txtTglMasuk.Text = reader["TglMasuk"].ToString();
+                            txtRateParkir.Text = reader["RateParkir"].ToString();
+                            txtFeePerJam.Text = reader["FeePerJam"].ToString();
+
+                            _tglMasuk = Convert.ToDateTime(reader["TglMasuk"]);
+                            _rate = reader["RateParkir"] == DBNull.Value ? 1m : Convert.ToDecimal(reader["RateParkir"]);
+                            _feePerJam = reader["FeePerJam"] == DBNull.Value ? 0m : Convert.ToDecimal(reader["FeePerJam"]);
+                            _siap = true;
+
+                            btnKeluar.Enabled = true;
+                        }
+                    }
+                }
+
+                if (!_siap)
+                {
+                    ShowPesan("Data parkir tidak ditemukan atau kendaraan sudah keluar.", true);
+                    return;
+                }
+
+                txtTglKeluar.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                cekTotalHari();
+                HitungBiaya(DateTime.Now);
+            }
+            catch (Exception ex)
+            {
+                ShowPesan("Terjadi kesalahan: " + ex.Message, true);
+            }
         }
 
         private void LoadData()
@@ -262,7 +309,7 @@ namespace parkir
                 return;
             }
 
-            LoadRecord("StrukID = @nilai", txtStrukID.Text.Trim());
+            LoadRecord(txtStrukID.Text.Trim());
         }
 
         private void btnLoadPolisi_Click(object sender, EventArgs e)
