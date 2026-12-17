@@ -373,74 +373,53 @@ namespace parkir
 
         private void btnKeluar_Click(object sender, EventArgs e)
         {
-            if (!_siap)
-            {
-                ShowPesan("Load data parkir dulu (Nomor Struk / No Polisi).", true);
-                return;
-            }
-
-            DateTime keluar = DateTime.Now;
-            txtTglKeluar.Text = keluar.ToString("yyyy-MM-dd HH:mm:ss");
-            cekTotalHari();
-            if (!HitungBiayaParkir())
-            {
-                ShowPesan("Isi Cash dengan angka!", true);
-                return;
-            }
-
-            decimal.TryParse(txtCash.Text, out decimal cash);
-            if (cash < _total)
-            {
-                ShowPesan("Cash kurang dari Total Biaya Parkir!", true);
-                return;
-            }
-
-            decimal kembalian = cash - _total;
-
             try
             {
-                using (var conn = new MySqlConnection(connString))
+                if (!double.TryParse(txtCash.Text, out double cash) ||
+                    !double.TryParse(txtKembalian.Text, out double kembalian) ||
+                    cash <= 0 || kembalian < 0)
                 {
+                    ShowPesan("Cash tidak mencukupi untuk membayar total biaya parkir.", true);
+                    return;
+                }
+
+                using (var conn = new MySqlConnection(connString))
+                using (var cmd = new MySqlCommand(@"
+                    UPDATE parkir SET
+                        TglKeluar=@TglKeluar,
+                        Status='K',
+                        LamaParkir=@LamaParkir,
+                        BiayaParkir=@BiayaParkir,
+                        TotalParkir=@TotalBiaya,
+                        Cash=@CashParkir,
+                        Kembalian=@Kembalian,
+                        RateParkir=@RateParkir,
+                        FeePerJam=@FeePerJam,
+                        StrukHilang=@FeeNoStruk
+                    WHERE StrukID=@StrukID", conn))
+                {
+                    cmd.Parameters.AddWithValue("@StrukID", txtStrukID.Text);
+                    cmd.Parameters.AddWithValue("@TglKeluar",
+                        DateTime.Parse(txtTglKeluar.Text).ToString("yyyy-MM-dd HH:mm:ss"));
+                    cmd.Parameters.AddWithValue("@LamaParkir", txtLamaParkir.Text);
+                    cmd.Parameters.AddWithValue("@BiayaParkir", txtBiayaParkir.Text);
+                    cmd.Parameters.AddWithValue("@TotalBiaya", txtTotal.Text);
+                    cmd.Parameters.AddWithValue("@CashParkir", txtCash.Text);
+                    cmd.Parameters.AddWithValue("@Kembalian", txtKembalian.Text);
+                    cmd.Parameters.AddWithValue("@RateParkir", txtRateParkir.Text);
+                    cmd.Parameters.AddWithValue("@FeePerJam", txtFeePerJam.Text);
+                    cmd.Parameters.AddWithValue("@FeeNoStruk", txtStrukHilang.Text);
+
                     conn.Open();
 
-                    string query = @"
-                        UPDATE parkir SET
-                            Status      = 'K',
-                            TglKeluar   = @tglKeluar,
-                            LamaParkir  = @lamaParkir,
-                            BiayaParkir = @biayaParkir,
-                            Nginap      = @nginap,
-                            BiayaNginap = @biayaNginap,
-                            StrukHilang = @strukHilang,
-                            Denda       = @denda,
-                            TotalBayar  = @totalBayar,
-                            Cash        = @cash,
-                            Kembalian   = @kembalian
-                        WHERE StrukID = @strukID AND Status = 'M'";
+                    int hasil = cmd.ExecuteNonQuery();
 
-                    using (var cmd = new MySqlCommand(query, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@tglKeluar", keluar.ToString("yyyy-MM-dd HH:mm:ss"));
-                        cmd.Parameters.AddWithValue("@lamaParkir", _lama);
-                        cmd.Parameters.AddWithValue("@biayaParkir", _biayaParkir);
-                        cmd.Parameters.AddWithValue("@nginap", _nginap);
-                        cmd.Parameters.AddWithValue("@biayaNginap", _biayaNginap);
-                        cmd.Parameters.AddWithValue("@strukHilang", chkStrukHilang.Checked ? 1 : 0);
-                        cmd.Parameters.AddWithValue("@denda", _denda);
-                        cmd.Parameters.AddWithValue("@totalBayar", _total);
-                        cmd.Parameters.AddWithValue("@cash", cash);
-                        cmd.Parameters.AddWithValue("@kembalian", kembalian);
-                        cmd.Parameters.AddWithValue("@strukID", txtStrukID.Text);
+                    LoadData();
+                    ResetUI();
 
-                        int hasil = cmd.ExecuteNonQuery();
-
-                        LoadData();
-                        ResetUI();
-
-                        ShowPesan(hasil > 0
-                            ? "Kendaraan berhasil keluar parkiran! Kembalian: " + kembalian.ToString("0")
-                            : "Data tidak ditemukan atau kendaraan sudah keluar!", hasil == 0);
-                    }
+                    ShowPesan(hasil > 0
+                        ? "Kendaraan berhasil keluar parkiran! Kembalian: " + kembalian.ToString("0")
+                        : "Data tidak ditemukan atau kendaraan sudah keluar!", hasil == 0);
                 }
             }
             catch (Exception ex)
