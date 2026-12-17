@@ -282,17 +282,12 @@ namespace parkir
         {
             ResetUI();
 
-            string sql = @"
-                SELECT StrukID, NoPolisi, MemberID, TglMasuk, RateParkir, FeePerJam
-                FROM parkir
-                WHERE NoPolisi=@noPolisi AND Status='M'
-                ORDER BY TglMasuk DESC
-                LIMIT 1";
-
             try
             {
                 using (var conn = new MySqlConnection(connString))
-                using (var cmd = new MySqlCommand(sql, conn))
+                using (var cmd = new MySqlCommand(@"
+                    SELECT strukID, noPolisi, memberID, tglMasuk, rateParkir, feePerJam
+                    FROM parkir WHERE noPolisi=@noPolisi AND status='M'", conn))
                 {
                     cmd.Parameters.AddWithValue("@noPolisi", noPolisi);
 
@@ -300,31 +295,31 @@ namespace parkir
 
                     using (var reader = cmd.ExecuteReader())
                     {
-                        if (!reader.Read())
+                        if (reader.Read())
                         {
-                            ShowPesan("Data parkir tidak ditemukan atau kendaraan sudah keluar.", true);
-                            return;
+                            txtStrukID.Text = reader["StrukID"].ToString();
+                            txtNoPolisi.Text = reader["NoPolisi"].ToString();
+                            txtMemberID.Text = reader["MemberID"].ToString();
+                            txtTglMasuk.Text = reader["TglMasuk"].ToString();
+                            txtRateParkir.Text = reader["RateParkir"].ToString();
+                            txtFeePerJam.Text = reader["FeePerJam"].ToString();
+
+                            _siap = true;
+
+                            btnKeluar.Enabled = true;
                         }
-
-                        txtStrukID.Text = reader["StrukID"].ToString();
-                        txtNoPolisi.Text = reader["NoPolisi"].ToString();
-                        txtMemberID.Text = reader["MemberID"].ToString();
-                        txtTglMasuk.Text = reader["TglMasuk"].ToString();
-                        txtRateParkir.Text = reader["RateParkir"].ToString();
-                        txtFeePerJam.Text = reader["FeePerJam"].ToString();
-
                     }
                 }
 
-                _siap = true;
-                btnKeluar.Enabled = true;
+                if (!_siap)
+                {
+                    ShowPesan("Data parkir tidak ditemukan atau kendaraan sudah keluar.", true);
+                    return;
+                }
+
                 txtTglKeluar.Text = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
                 cekTotalHari();
                 HitungBiayaParkir();
-                txtCash.Focus();
-                txtCash.SelectAll();
-
-                ShowPesan("Load Kode Struk : " + txtStrukID.Text);
             }
             catch (Exception ex)
             {
