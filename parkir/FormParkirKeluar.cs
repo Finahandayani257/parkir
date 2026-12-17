@@ -278,12 +278,14 @@ namespace parkir
             txtStrukID.Focus();
         }
 
-        private void LoadRecord(string kondisi, string nilai)
+        private void LoadRecord_NoPolisi(string noPolisi)
         {
+            ResetUI();
+
             string sql = @"
                 SELECT StrukID, NoPolisi, MemberID, TglMasuk, RateParkir, FeePerJam
                 FROM parkir
-                WHERE " + kondisi + @" AND Status='M'
+                WHERE NoPolisi=@noPolisi AND Status='M'
                 ORDER BY TglMasuk DESC
                 LIMIT 1";
 
@@ -292,7 +294,7 @@ namespace parkir
                 using (var conn = new MySqlConnection(connString))
                 using (var cmd = new MySqlCommand(sql, conn))
                 {
-                    cmd.Parameters.AddWithValue("@nilai", nilai);
+                    cmd.Parameters.AddWithValue("@noPolisi", noPolisi);
 
                     conn.Open();
 
@@ -330,26 +332,23 @@ namespace parkir
             }
         }
 
-        private void btnLoadStruk_Click(object sender, EventArgs e)
+        private void btnLoadUsingStruk_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtStrukID.Text))
-            {
-                ShowPesan("Isi Nomor Struk dulu.", true);
-                return;
-            }
+            string lKode = txtStrukID.Text;
 
-            LoadRecord(txtStrukID.Text.Trim());
+            LoadRecord(lKode);
         }
 
-        private void btnLoadPolisi_Click(object sender, EventArgs e)
+        private void btnLoadUsingNoPolisi_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtNoPolisi.Text))
-            {
-                ShowPesan("Isi No Polisi dulu.", true);
-                return;
-            }
+            string lKode = txtNoPolisi.Text;
 
-            LoadRecord("NoPolisi = @nilai", txtNoPolisi.Text.Trim());
+            LoadRecord_NoPolisi(lKode);
+        }
+
+        private void txtCash_DoubleClick(object sender, EventArgs e)
+        {
+            txtCash.Text = txtTotal.Text;
         }
 
         private void chkStrukHilang_CheckedChanged(object sender, EventArgs e)
@@ -412,20 +411,18 @@ namespace parkir
 
                     conn.Open();
 
-                    int hasil = cmd.ExecuteNonQuery();
-
-                    LoadData();
-                    ResetUI();
-
-                    ShowPesan(hasil > 0
-                        ? "Kendaraan berhasil keluar parkiran! Kembalian: " + kembalian.ToString("0")
-                        : "Data tidak ditemukan atau kendaraan sudah keluar!", hasil == 0);
+                    ShowPesan(cmd.ExecuteNonQuery() > 0
+                        ? "Data berhasil disimpan!"
+                        : "Data tidak ditemukan.");
                 }
             }
             catch (Exception ex)
             {
                 ShowPesan("Terjadi kesalahan: " + ex.Message, true);
             }
+
+            LoadData();
+            ResetUI();
         }
     }
 }

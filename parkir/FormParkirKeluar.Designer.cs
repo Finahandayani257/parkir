@@ -27,10 +27,10 @@
             this.btnReload = new System.Windows.Forms.Button();
             this.lblNoStruk = new System.Windows.Forms.Label();
             this.txtStrukID = new System.Windows.Forms.TextBox();
-            this.btnLoadStruk = new System.Windows.Forms.Button();
+            this.btnLoadUsingStruk = new System.Windows.Forms.Button();
             this.lblNoPolisi = new System.Windows.Forms.Label();
             this.txtNoPolisi = new System.Windows.Forms.TextBox();
-            this.btnLoadPolisi = new System.Windows.Forms.Button();
+            this.btnLoadUsingNoPolisi = new System.Windows.Forms.Button();
             this.Label1 = new System.Windows.Forms.Label();
             this.txtTglMasuk = new System.Windows.Forms.TextBox();
             this.Label2 = new System.Windows.Forms.Label();
@@ -142,15 +142,15 @@
             this.txtStrukID.Size = new System.Drawing.Size(200, 20);
             this.txtStrukID.TabIndex = 0;
             //
-            // btnLoadStruk
+            // btnLoadUsingStruk
             //
-            this.btnLoadStruk.Location = new System.Drawing.Point(775, 15);
-            this.btnLoadStruk.Name = "btnLoadStruk";
-            this.btnLoadStruk.Size = new System.Drawing.Size(55, 25);
-            this.btnLoadStruk.TabIndex = 1;
-            this.btnLoadStruk.Text = "Load";
-            this.btnLoadStruk.UseVisualStyleBackColor = true;
-            this.btnLoadStruk.Click += new System.EventHandler(this.btnLoadStruk_Click);
+            this.btnLoadUsingStruk.Location = new System.Drawing.Point(775, 15);
+            this.btnLoadUsingStruk.Name = "btnLoadUsingStruk";
+            this.btnLoadUsingStruk.Size = new System.Drawing.Size(55, 25);
+            this.btnLoadUsingStruk.TabIndex = 1;
+            this.btnLoadUsingStruk.Text = "Load";
+            this.btnLoadUsingStruk.UseVisualStyleBackColor = true;
+            this.btnLoadUsingStruk.Click += new System.EventHandler(this.btnLoadUsingStruk_Click);
             //
             // lblNoPolisi
             //
@@ -170,15 +170,15 @@
             this.txtNoPolisi.Size = new System.Drawing.Size(200, 20);
             this.txtNoPolisi.TabIndex = 2;
             //
-            // btnLoadPolisi
+            // btnLoadUsingNoPolisi
             //
-            this.btnLoadPolisi.Location = new System.Drawing.Point(775, 50);
-            this.btnLoadPolisi.Name = "btnLoadPolisi";
-            this.btnLoadPolisi.Size = new System.Drawing.Size(55, 25);
-            this.btnLoadPolisi.TabIndex = 3;
-            this.btnLoadPolisi.Text = "Load";
-            this.btnLoadPolisi.UseVisualStyleBackColor = true;
-            this.btnLoadPolisi.Click += new System.EventHandler(this.btnLoadPolisi_Click);
+            this.btnLoadUsingNoPolisi.Location = new System.Drawing.Point(775, 50);
+            this.btnLoadUsingNoPolisi.Name = "btnLoadUsingNoPolisi";
+            this.btnLoadUsingNoPolisi.Size = new System.Drawing.Size(55, 25);
+            this.btnLoadUsingNoPolisi.TabIndex = 3;
+            this.btnLoadUsingNoPolisi.Text = "Load";
+            this.btnLoadUsingNoPolisi.UseVisualStyleBackColor = true;
+            this.btnLoadUsingNoPolisi.Click += new System.EventHandler(this.btnLoadUsingNoPolisi_Click);
             //
             // Label1
             //
@@ -384,6 +384,7 @@
             this.txtCash.Text = "0";
             this.txtCash.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.txtCash.TextChanged += new System.EventHandler(this.txtCash_TextChanged);
+            this.txtCash.DoubleClick += new System.EventHandler(this.txtCash_DoubleClick);
             //
             // Label9
             //
@@ -492,10 +493,10 @@
             this.Controls.Add(this.FlowLayoutPanel3);
             this.Controls.Add(this.lblNoStruk);
             this.Controls.Add(this.txtStrukID);
-            this.Controls.Add(this.btnLoadStruk);
+            this.Controls.Add(this.btnLoadUsingStruk);
             this.Controls.Add(this.lblNoPolisi);
             this.Controls.Add(this.txtNoPolisi);
-            this.Controls.Add(this.btnLoadPolisi);
+            this.Controls.Add(this.btnLoadUsingNoPolisi);
             this.Controls.Add(this.Label1);
             this.Controls.Add(this.txtTglMasuk);
             this.Controls.Add(this.Label2);
@@ -548,10 +549,10 @@
         internal System.Windows.Forms.Button btnReload;
         internal System.Windows.Forms.Label lblNoStruk;
         internal System.Windows.Forms.TextBox txtStrukID;
-        internal System.Windows.Forms.Button btnLoadStruk;
+        internal System.Windows.Forms.Button btnLoadUsingStruk;
         internal System.Windows.Forms.Label lblNoPolisi;
         internal System.Windows.Forms.TextBox txtNoPolisi;
-        internal System.Windows.Forms.Button btnLoadPolisi;
+        internal System.Windows.Forms.Button btnLoadUsingNoPolisi;
         internal System.Windows.Forms.Label Label1;
         internal System.Windows.Forms.TextBox txtTglMasuk;
         internal System.Windows.Forms.Label Label2;
